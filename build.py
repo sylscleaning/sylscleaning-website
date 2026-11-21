@@ -16,7 +16,7 @@ LINKEDIN = 'https://www.linkedin.com/company/sylscleaning'
 PLACE_ID = 'ChIJuaOfLJBfBIgRh1MwdoSoQuU'
 GMAPS = f'https://www.google.com/maps/place/?q=place_id:{PLACE_ID}'
 REVIEW_URL = f'https://search.google.com/local/writereview?placeid={PLACE_ID}'
-RATING, REVIEWS = '4.9', '36'
+RATING, REVIEWS = '4.9', '37'
 HOURS = 'Mon&ndash;Fri 8 AM&ndash;5 PM'
 HOURS_NOTE = 'After 5 PM &amp; weekends by appointment'
 # About page photo: swap for the owner & crew photo when it's ready
@@ -112,9 +112,7 @@ def head(title, desc, path, img='syls-carpet.jpg', extra_schema=None):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#2A4C9E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
 {ld}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GADS_ID}"></script>
@@ -560,6 +558,8 @@ open(os.path.join(DIST, '404.html'), 'w').write(nf.replace('<link rel="canonical
 # ---------------- assets, sitemap, robots ----------------
 A = os.path.join(DIST, 'assets'); os.makedirs(A, exist_ok=True)
 shutil.copy(os.path.join(ROOT, 'styles.css'), A)
+# Self-hosted Plus Jakarta Sans (latin subset, variable 200-800) — avoids render-blocking Google Fonts
+shutil.copytree(os.path.join(ROOT, 'src/fonts'), os.path.join(A, 'fonts'), dirs_exist_ok=True)
 from PIL import Image
 for f in os.listdir(os.path.join(ROOT, 'src/photos')):
     src = os.path.join(ROOT, 'src/photos', f)

@@ -1,8 +1,11 @@
 /* Syl's Cleaning — site styles */
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-latin.woff) format('woff')}
+/* Arial sized to match Plus Jakarta Sans so text doesn't jump when the web font loads */
+@font-face{font-family:'PJS Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');size-adjust:106.05%;ascent-override:97.88%;descent-override:20.93%;line-gap-override:0%}
 :root{--b:#2A4C9E;--d:#1D3570;--g:#F3F4F6;--line:#E5E7EB;--t:#4B5563;--w:#fff}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--d);background:#fff;line-height:1.55;font-size:16px}
+body{margin:0;font-family:'Plus Jakarta Sans','PJS Fallback',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--d);background:#fff;line-height:1.55;font-size:16px}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--b)}
 h1,h2,h3,p{margin:0}
