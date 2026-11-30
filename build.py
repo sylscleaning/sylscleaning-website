@@ -248,7 +248,7 @@ home = head(
 <section class="wrap s"><h2>What we clean</h2><p class="sub">One call covers every surface in your home or building.</p><div class="grid">{cards_html}</div></section>
 <section class="wrap s"><h2>What our customers say</h2><p class="sub">Rated {RATING} stars from {REVIEWS} Google reviews.</p><div class="reviews">{review_cards(REVIEW_LIST[:3])}</div><p class="more-link"><a href="/about/#reviews">Read more reviews &rarr;</a></p></section>
 <section class="wrap s"><h2>Getting a cleaning is easy</h2><div class="grid">{steps_html}</div></section>
-<section class="wrap s area"><div><h2>Proudly serving southeastern Wisconsin</h2><p class="sub">Homes, businesses and apartment communities throughout:</p></div><ul class="area-list">{area_html}</ul></section>
+<section class="wrap s area area-van"><div class="area-text"><h2>Proudly serving southeastern Wisconsin</h2><p class="sub">Our crew comes to you, at homes, businesses and apartment communities throughout:</p><ul class="area-list">{area_html}</ul></div><img class="area-van-img" src="/assets/syls-van.webp" srcset="/assets/syls-van-700.webp 700w, /assets/syls-van.webp 1400w" sizes="(max-width: 860px) 92vw, 600px" width="1400" height="499" loading="lazy" decoding="async" alt="Syl's Cleaning service van, carpet and upholstery cleaning in Washington, Ozaukee, Waukesha and Dodge Counties"></section>
 {cta('Ready for a cleaner space?', 'Send us a quick request and we&rsquo;ll reach out to schedule.')}
 """ + footer()
 write('/', home)
