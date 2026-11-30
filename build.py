@@ -580,7 +580,8 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 # Netlify handles www -> sylscleaning.com (primary domain) automatically
-open(os.path.join(DIST, '_redirects'), 'w').write('')
+# Display path used in Google Ads text ads -> send anyone who types it to the quote page
+open(os.path.join(DIST, '_redirects'), 'w').write('/carpet-cleaning/free-quote  /contact/  301\n/carpet-cleaning/free-quote/  /contact/  301\n/carpet-cleaning  /carpet-upholstery/  301\n/carpet-cleaning/  /carpet-upholstery/  301\n')
 # llms.txt: plain-language summary for AI assistants
 llms = f"""# Syl's Cleaning (Syl's Carpet & Upholstery Cleaning)
 
