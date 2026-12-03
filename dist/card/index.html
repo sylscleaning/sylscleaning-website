@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syl's Cleaning</title>
+<meta name="description" content="Syl's Cleaning: carpet, upholstery, tile & grout and floor care across Washington, Ozaukee, Waukesha and Dodge Counties since 1977. Call 262-338-0783.">
+<meta property="og:title" content="Syl's Cleaning: Reliability in Professional Cleaning">
+<meta property="og:description" content="Call, text or request a free quote. Serving Washington, Ozaukee, Waukesha and Dodge Counties since 1977.">
+<meta name="theme-color" content="#2A4C9E">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sylscleaning.com/card/">
+<meta property="og:image" content="https://sylscleaning.com/assets/syls-van.webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, trustworthy local service, quick to act on from a phone
+   IDEA: a freshly cleaned carpet, the fresh stripe lines a wand leaves behind
+   PICTURE: brand-blue band with soft carpet stripes and the white Syl's lettering
+   COLOUR and TYPE: brand blue #2A4C9E dominant, white support, warm gold stars as accent; Archivo
+   LAYOUT: one centred phone-width card; big action buttons first, details below */
+:root{color-scheme:light dark;--blue:#2A4C9E;--blue2:#21407f;--bg:light-dark(#eef1f8,#0d1730);--card:light-dark(#ffffff,#15213f);--ink:light-dark(#14203d,#eef2fb);--soft:light-dark(#55607a,#a9b4cf);--line:light-dark(#e1e6f1,#26345a);--chip:light-dark(#eef2fb,#1d2b4f);--gold:#f2b632}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.wrap{max-width:460px;margin:0 auto;padding:clamp(0px,3vw,28px) 0 40px}
+.card{background:var(--card);border-radius:clamp(0px,3vw,22px);overflow:hidden;box-shadow:0 18px 50px -24px rgba(20,40,100,.45)}
+.hero{position:relative;background:var(--blue);color:#fff;padding:34px 24px 28px;text-align:center;overflow:hidden}
+.hero svg.stripes{position:absolute;inset:0;width:100%;height:100%}
+.hero>*:not(.stripes){position:relative}
+.logo{width:min(62%,230px);height:auto;display:block;margin:0 auto 6px;color:#fff;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.name{font-size:15px;font-weight:600;letter-spacing:.02em;opacity:.92;margin:0}
+h1{font-size:clamp(24px,7vw,30px);line-height:1.08;font-weight:800;margin:12px 0 6px;text-wrap:balance}
+.since{font-size:14px;opacity:.88;margin:0}
+.stars{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.14);padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600;color:#fff;text-decoration:none}
+.stars b{color:var(--gold);letter-spacing:1px;font-size:15px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px 18px 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:10px 12px;border-radius:14px;background:var(--chip);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.main{grid-column:1/-1;background:var(--blue);color:#fff;font-size:18px;min-height:58px}
+.btn.quote{grid-column:1/-1;background:transparent;border:2px solid var(--blue);color:light-dark(var(--blue),#c9d6ff)}
+:root[data-theme=dark] .btn.quote{color:#c9d6ff}:root[data-theme=light] .btn.quote{color:var(--blue)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:active{transform:scale(.98)}
+.num{text-align:center;color:var(--soft);font-size:14px;margin:4px 0 0}
+.sec{padding:18px 22px;border-top:1px solid var(--line)}
+.sec:first-of-type{margin-top:14px}
+h2{font-size:13px;font-weight:600;color:var(--soft);margin:0 0 8px}
+.svc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.svc li{background:var(--chip);border-radius:99px;padding:6px 12px;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:3px 0}
+.row span:last-child{text-align:right;white-space:nowrap}
+p{margin:0}
+.links{display:grid;gap:4px}
+.links a{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px}
+.links a svg{width:20px;height:20px;color:var(--blue);flex:none}
+:root[data-theme=dark] .links a svg{color:#9fb6ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .links a svg{color:#9fb6ff}}
+.links a small{display:block;color:var(--soft);font-size:13px}
+.vet{background:light-dark(#fff7e3,#2b2616);border-radius:12px;padding:12px 14px;font-size:14px}
+.foot{text-align:center;color:var(--soft);font-size:13px;padding:16px 20px 22px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14203d;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.hero svg.stripes rect.sweep{animation:sweep 2.4s ease-out .2s both}}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+  <header class="hero">
+    <svg class="stripes" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="pile" width="56" height="300" patternUnits="userSpaceOnUse">
+          <rect width="28" height="300" fill="#fff" opacity=".055"/>
+        </pattern>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+        </linearGradient>
+      </defs>
+      <rect class="sweep" width="400" height="300" fill="url(#pile)"/>
+      <rect width="400" height="300" fill="url(#glow)"/>
+    </svg>
+    <svg class="logo" role="img" aria-label="Syl's" xmlns="http://www.w3.org/2000/svg" viewBox="8.5 62.6 133.0 91.8"><path fill="currentColor" fill-rule="evenodd" d="M16.26 88.58C15.80 89.19 15.07 90.24 14.59 91.08C14.11 91.93 13.68 92.89 13.38 93.67C13.08 94.44 12.93 95.00 12.79 95.75C12.64 96.50 12.53 97.35 12.48 98.17C12.42 98.99 12.39 99.72 12.46 100.67C12.54 101.61 12.69 102.81 12.91 103.83C13.13 104.86 13.43 105.89 13.79 106.83C14.16 107.78 14.66 108.74 15.11 109.50C15.55 110.26 15.97 110.83 16.46 111.42C16.96 112.00 17.52 112.54 18.08 113.03C18.64 113.51 19.19 113.91 19.83 114.33C20.47 114.76 20.97 115.13 21.92 115.58C22.86 116.03 24.17 116.63 25.50 117.04C26.83 117.45 28.81 117.75 29.92 118.05C31.03 118.34 31.47 118.53 32.17 118.80C32.86 119.07 33.44 119.31 34.08 119.66C34.72 120.00 35.42 120.45 36.00 120.88C36.58 121.31 37.13 121.79 37.57 122.25C38.00 122.71 38.34 123.18 38.61 123.67C38.89 124.15 39.06 124.60 39.20 125.17C39.33 125.74 39.43 126.40 39.41 127.08C39.40 127.76 39.30 128.56 39.12 129.25C38.93 129.94 38.65 130.60 38.31 131.25C37.97 131.90 37.57 132.50 37.07 133.17C36.58 133.83 35.91 134.65 35.33 135.25C34.75 135.85 34.10 136.36 33.58 136.74C33.07 137.11 32.71 137.30 32.25 137.48C31.79 137.67 31.40 137.78 30.83 137.85C30.26 137.91 29.32 137.89 28.83 137.86C28.35 137.82 28.17 137.72 27.92 137.61C27.66 137.50 27.47 137.36 27.32 137.19C27.16 137.02 27.03 136.78 27.00 136.58C26.96 136.39 26.97 136.23 27.11 136.03C27.24 135.83 27.25 135.69 27.83 135.39C28.41 135.08 29.93 134.54 30.58 134.21C31.24 133.89 31.37 133.81 31.75 133.46C32.13 133.10 32.60 132.56 32.87 132.08C33.14 131.60 33.28 131.21 33.36 130.58C33.43 129.96 33.42 129.15 33.33 128.33C33.24 127.51 32.99 126.39 32.79 125.67C32.59 124.94 32.41 124.51 32.12 124.00C31.84 123.49 31.52 123.04 31.07 122.59C30.62 122.14 30.07 121.68 29.42 121.31C28.77 120.94 27.92 120.60 27.17 120.38C26.42 120.15 25.74 120.03 24.92 119.96C24.10 119.90 23.04 119.93 22.25 119.98C21.46 120.02 20.75 120.12 20.17 120.25C19.58 120.37 19.26 120.49 18.75 120.75C18.24 121.00 17.75 121.31 17.08 121.80C16.42 122.29 15.31 123.18 14.75 123.68C14.19 124.19 14.04 124.41 13.70 124.83C13.35 125.26 13.10 125.49 12.69 126.25C12.29 127.01 11.61 128.50 11.27 129.42C10.93 130.33 10.78 130.71 10.66 131.75C10.54 132.79 10.40 134.24 10.54 135.67C10.67 137.10 11.11 138.97 11.47 140.33C11.84 141.69 12.21 142.82 12.71 143.83C13.20 144.85 13.71 145.57 14.43 146.42C15.15 147.27 16.27 148.33 17.00 148.93C17.73 149.54 18.00 149.65 18.83 150.06C19.67 150.47 20.93 151.05 22.00 151.39C23.07 151.73 24.08 151.91 25.25 152.08C26.42 152.25 27.65 152.43 29.00 152.42C30.35 152.40 32.32 152.12 33.33 152.00C34.35 151.87 34.12 151.94 35.08 151.66C36.04 151.37 38.19 150.61 39.08 150.28C39.97 149.95 39.85 149.97 40.42 149.65C40.99 149.34 41.72 148.93 42.50 148.37C43.28 147.81 44.39 146.92 45.08 146.30C45.78 145.68 46.17 145.24 46.66 144.67C47.15 144.09 47.57 143.57 48.03 142.83C48.49 142.10 49.00 141.17 49.42 140.25C49.85 139.33 50.27 138.26 50.58 137.33C50.89 136.40 51.05 135.85 51.29 134.67C51.53 133.49 51.82 131.10 52.02 130.25C52.21 129.40 52.30 129.74 52.47 129.58C52.65 129.42 52.82 129.29 53.08 129.28C53.35 129.27 53.42 129.18 54.08 129.50C54.75 129.83 56.19 130.84 57.08 131.21C57.97 131.58 58.82 131.66 59.42 131.73C60.01 131.80 60.11 131.74 60.67 131.63C61.22 131.51 61.81 131.46 62.75 131.04C63.69 130.63 65.64 129.45 66.33 129.13C67.03 128.80 66.73 129.06 66.92 129.10C67.10 129.13 67.30 129.21 67.45 129.35C67.60 129.49 67.74 129.71 67.82 129.92C67.89 130.12 68.02 129.92 67.87 130.58C67.73 131.25 67.15 132.90 66.94 133.92C66.72 134.93 66.63 136.00 66.58 136.67C66.54 137.33 66.59 137.40 66.67 137.92C66.74 138.43 66.89 139.22 67.04 139.75C67.19 140.28 67.30 140.64 67.54 141.08C67.79 141.53 68.10 141.97 68.52 142.40C68.95 142.84 69.55 143.33 70.08 143.68C70.62 144.04 71.24 144.32 71.75 144.51C72.26 144.70 72.57 144.75 73.17 144.82C73.76 144.88 74.78 144.92 75.33 144.92C75.89 144.91 76.08 144.88 76.50 144.80C76.92 144.72 77.36 144.60 77.83 144.43C78.31 144.25 78.89 144.00 79.33 143.77C79.78 143.53 80.04 143.36 80.50 143.00C80.96 142.65 81.62 142.10 82.08 141.66C82.54 141.21 82.81 140.96 83.25 140.33C83.69 139.71 84.18 138.96 84.73 137.92C85.29 136.88 86.11 135.28 86.57 134.08C87.04 132.89 87.35 131.49 87.52 130.75C87.68 130.01 87.59 130.01 87.56 129.67C87.54 129.32 87.47 128.96 87.37 128.67C87.27 128.38 87.13 128.14 86.97 127.93C86.81 127.73 86.63 127.56 86.41 127.43C86.19 127.29 85.92 127.18 85.67 127.11C85.42 127.05 85.32 126.99 84.92 127.04C84.51 127.10 83.96 127.13 83.25 127.44C82.54 127.76 81.25 128.69 80.67 128.94C80.08 129.19 80.00 129.01 79.75 128.94C79.50 128.87 79.33 128.72 79.16 128.54C78.99 128.35 78.84 128.31 78.74 127.83C78.64 127.36 78.57 126.53 78.58 125.67C78.60 124.81 78.63 124.01 78.83 122.67C79.03 121.32 79.21 119.97 79.76 117.58C80.31 115.19 81.44 110.79 82.13 108.33C82.82 105.88 83.47 104.50 83.92 102.83C84.37 101.17 84.63 99.49 84.82 98.33C85.02 97.18 85.06 96.57 85.08 95.92C85.10 95.26 85.03 94.89 84.92 94.42C84.81 93.94 84.66 93.48 84.43 93.08C84.19 92.69 83.90 92.35 83.49 92.07C83.09 91.78 82.48 91.51 82.00 91.36C81.52 91.21 81.06 91.17 80.58 91.17C80.11 91.17 79.72 91.22 79.17 91.38C78.61 91.54 77.85 91.82 77.25 92.12C76.65 92.42 76.08 92.79 75.58 93.16C75.08 93.53 74.77 93.83 74.25 94.33C73.73 94.83 73.06 95.50 72.49 96.17C71.91 96.83 71.46 97.35 70.80 98.33C70.14 99.32 68.94 101.22 68.51 102.08C68.07 102.94 68.16 102.82 68.19 103.50C68.22 104.18 68.50 105.53 68.69 106.17C68.89 106.81 68.99 106.82 69.34 107.33C69.70 107.85 70.54 108.82 70.82 109.25C71.09 109.68 70.98 109.68 71.00 109.92C71.02 110.15 71.03 110.33 70.93 110.67C70.83 111.00 70.67 111.48 70.40 111.92C70.13 112.36 69.66 112.95 69.32 113.32C68.97 113.68 68.68 113.89 68.33 114.10C67.99 114.31 67.60 114.48 67.25 114.56C66.90 114.63 66.54 114.63 66.25 114.55C65.96 114.47 65.70 114.29 65.49 114.09C65.28 113.89 65.11 113.65 64.99 113.33C64.87 113.01 64.68 113.17 64.76 112.17C64.85 111.17 65.27 108.51 65.50 107.33C65.73 106.15 65.89 105.82 66.17 105.08C66.45 104.35 66.96 103.42 67.16 102.92C67.36 102.42 67.35 102.79 67.38 102.08C67.41 101.38 67.39 99.40 67.34 98.67C67.30 97.93 67.22 97.99 67.11 97.67C67.01 97.35 66.88 97.05 66.69 96.75C66.50 96.45 66.28 96.15 65.98 95.88C65.69 95.61 65.25 95.31 64.92 95.14C64.59 94.96 64.33 94.89 64.00 94.83C63.67 94.78 63.33 94.76 62.92 94.81C62.50 94.87 61.94 95.01 61.50 95.17C61.06 95.32 60.75 95.44 60.25 95.73C59.75 96.03 59.04 96.52 58.50 96.93C57.96 97.34 57.60 97.58 57.00 98.19C56.40 98.80 55.57 99.70 54.89 100.58C54.21 101.47 53.57 102.44 52.95 103.50C52.33 104.56 51.58 106.01 51.18 106.92C50.78 107.82 50.64 108.35 50.53 108.92C50.42 109.49 50.42 109.89 50.51 110.33C50.61 110.77 50.82 111.23 51.08 111.55C51.34 111.87 51.57 112.07 52.08 112.25C52.60 112.44 53.71 112.56 54.17 112.68C54.62 112.81 54.60 112.81 54.83 112.99C55.07 113.16 55.40 113.47 55.57 113.75C55.74 114.03 55.83 114.29 55.88 114.67C55.92 115.04 55.91 115.47 55.85 116.00C55.78 116.53 55.74 117.04 55.47 117.83C55.20 118.62 54.60 120.03 54.23 120.75C53.85 121.47 53.49 121.87 53.21 122.18C52.94 122.48 52.79 122.49 52.58 122.57C52.38 122.66 52.21 122.69 52.00 122.66C51.79 122.64 51.56 122.57 51.34 122.43C51.13 122.29 51.08 122.39 50.72 121.83C50.36 121.27 49.70 119.87 49.21 119.08C48.71 118.29 48.58 117.92 47.77 117.08C46.96 116.24 45.14 114.70 44.33 114.04C43.52 113.39 43.51 113.48 42.92 113.16C42.32 112.84 42.39 112.69 40.75 112.13C39.11 111.57 35.12 110.49 33.08 109.81C31.04 109.12 29.47 108.44 28.50 108.00C27.53 107.56 27.68 107.53 27.25 107.17C26.82 106.81 26.27 106.28 25.90 105.83C25.54 105.39 25.27 104.93 25.07 104.50C24.87 104.07 24.76 103.64 24.68 103.25C24.61 102.86 24.59 102.51 24.60 102.17C24.60 101.82 24.66 101.49 24.73 101.17C24.81 100.85 24.89 100.58 25.04 100.25C25.20 99.92 25.40 99.52 25.66 99.17C25.92 98.81 26.28 98.40 26.59 98.10C26.89 97.80 27.20 97.57 27.50 97.39C27.80 97.20 28.14 97.07 28.42 97.00C28.69 96.93 28.91 96.91 29.17 96.97C29.42 97.03 29.73 97.16 29.93 97.34C30.14 97.53 30.31 97.36 30.39 98.08C30.47 98.80 30.39 100.90 30.43 101.67C30.47 102.43 30.51 102.32 30.61 102.67C30.71 103.01 30.78 103.29 31.03 103.75C31.28 104.21 31.65 104.91 32.11 105.42C32.58 105.92 33.06 106.38 33.83 106.79C34.61 107.19 36.07 107.64 36.75 107.86C37.43 108.07 37.50 108.02 37.92 108.05C38.33 108.08 38.79 108.09 39.25 108.05C39.71 108.01 40.19 107.93 40.67 107.82C41.14 107.71 41.61 107.57 42.08 107.37C42.56 107.18 43.08 106.92 43.50 106.67C43.92 106.42 44.06 106.38 44.58 105.87C45.10 105.35 46.01 104.48 46.62 103.58C47.23 102.69 47.78 101.62 48.25 100.50C48.71 99.38 49.17 97.89 49.42 96.83C49.67 95.78 49.74 95.01 49.75 94.17C49.76 93.32 49.70 92.60 49.50 91.75C49.30 90.90 48.95 89.89 48.58 89.08C48.21 88.28 47.81 87.61 47.28 86.92C46.75 86.22 46.09 85.54 45.42 84.92C44.74 84.30 43.93 83.67 43.25 83.21C42.57 82.75 41.93 82.44 41.33 82.16C40.74 81.88 40.57 81.78 39.67 81.54C38.76 81.30 36.85 80.87 35.92 80.71C34.99 80.56 34.83 80.59 34.08 80.58C33.33 80.58 32.54 80.51 31.42 80.67C30.29 80.83 28.57 81.19 27.33 81.54C26.10 81.90 25.39 82.07 24.00 82.81C22.61 83.55 20.11 85.21 19.00 85.98C17.89 86.75 17.79 86.98 17.33 87.42C16.88 87.85 16.72 87.97 16.26 88.58Z M134.25 75.58C133.79 75.37 133.42 75.26 133.00 75.16C132.58 75.05 132.69 74.98 131.75 74.95C130.81 74.91 128.44 74.87 127.33 74.95C126.22 75.02 125.89 75.18 125.08 75.39C124.28 75.61 123.36 75.87 122.50 76.25C121.64 76.64 120.85 77.04 119.92 77.68C118.99 78.33 117.77 79.32 116.92 80.11C116.06 80.89 115.40 81.64 114.79 82.42C114.17 83.19 113.59 84.00 113.20 84.75C112.82 85.50 112.61 86.32 112.48 86.92C112.35 87.51 112.40 87.85 112.43 88.33C112.46 88.82 112.45 89.24 112.63 89.83C112.81 90.43 113.06 91.14 113.52 91.92C113.99 92.69 115.06 93.90 115.42 94.50C115.78 95.10 115.70 95.18 115.68 95.50C115.65 95.82 115.70 95.91 115.26 96.40C114.82 96.89 113.58 97.82 113.03 98.42C112.47 99.02 112.20 99.40 111.92 100.00C111.63 100.60 111.42 101.33 111.32 102.00C111.23 102.67 111.24 103.33 111.33 104.00C111.42 104.67 111.59 105.36 111.86 106.00C112.12 106.64 112.51 107.30 112.91 107.83C113.31 108.36 113.69 108.75 114.25 109.19C114.81 109.62 115.47 110.05 116.25 110.44C117.03 110.82 117.79 111.22 118.92 111.50C120.04 111.79 121.83 112.03 123.00 112.12C124.17 112.22 125.00 112.18 125.92 112.08C126.83 111.98 127.61 111.76 128.50 111.51C129.39 111.27 130.40 110.98 131.25 110.63C132.10 110.27 132.76 109.95 133.58 109.39C134.41 108.82 135.59 107.81 136.21 107.23C136.84 106.65 137.01 106.34 137.32 105.92C137.63 105.49 137.83 105.25 138.07 104.67C138.32 104.08 138.64 103.01 138.79 102.42C138.94 101.82 138.94 101.62 138.96 101.08C138.99 100.54 139.05 99.92 138.96 99.17C138.88 98.42 138.70 97.38 138.43 96.58C138.15 95.79 137.72 95.01 137.29 94.42C136.86 93.82 136.51 93.48 135.83 93.00C135.16 92.53 133.88 91.87 133.25 91.57C132.62 91.27 132.78 91.32 132.08 91.21C131.39 91.10 129.81 91.01 129.08 90.92C128.36 90.82 128.15 90.77 127.75 90.62C127.35 90.47 126.95 90.26 126.69 90.01C126.43 89.77 126.26 89.40 126.19 89.17C126.12 88.93 126.21 88.77 126.29 88.60C126.38 88.42 126.53 88.26 126.69 88.13C126.85 88.00 127.03 87.90 127.25 87.83C127.47 87.76 127.64 87.68 128.00 87.71C128.36 87.73 128.83 87.77 129.42 87.97C130.00 88.16 130.94 88.66 131.50 88.87C132.06 89.08 132.35 89.15 132.75 89.22C133.15 89.29 133.42 89.34 133.92 89.29C134.42 89.24 135.29 89.06 135.75 88.92C136.21 88.78 136.35 88.66 136.67 88.43C136.98 88.21 137.36 87.86 137.63 87.58C137.89 87.30 138.01 87.17 138.24 86.75C138.47 86.33 138.80 85.67 139.00 85.08C139.19 84.50 139.35 83.82 139.43 83.25C139.50 82.68 139.49 82.15 139.44 81.67C139.39 81.18 139.27 80.78 139.11 80.33C138.95 79.89 138.74 79.43 138.46 79.00C138.19 78.57 137.93 78.20 137.48 77.77C137.03 77.34 136.29 76.78 135.75 76.41C135.21 76.05 134.71 75.79 134.25 75.58Z M122.12 96.55C122.28 96.43 122.48 96.33 122.67 96.28C122.86 96.22 123.04 96.21 123.25 96.22C123.46 96.24 123.71 96.30 123.92 96.39C124.12 96.47 124.31 96.60 124.47 96.74C124.64 96.89 124.80 97.08 124.89 97.25C124.99 97.42 125.04 97.58 125.06 97.75C125.07 97.92 125.05 98.09 125.00 98.25C124.95 98.41 124.87 98.57 124.73 98.72C124.59 98.88 124.36 99.09 124.17 99.19C123.98 99.29 123.79 99.33 123.58 99.34C123.38 99.34 123.13 99.30 122.92 99.21C122.70 99.13 122.47 98.99 122.28 98.82C122.09 98.66 121.91 98.44 121.79 98.25C121.68 98.05 121.61 97.87 121.60 97.67C121.58 97.46 121.63 97.20 121.72 97.01C121.81 96.83 121.96 96.68 122.12 96.55Z M116.83 66.37C116.47 66.29 115.89 66.19 115.42 66.32C114.95 66.44 114.54 66.64 114.01 67.13C113.48 67.62 112.70 68.54 112.23 69.25C111.76 69.96 111.46 70.60 111.17 71.42C110.88 72.24 110.62 73.29 110.49 74.17C110.36 75.04 110.38 76.07 110.40 76.67C110.43 77.26 110.54 77.44 110.64 77.75C110.74 78.06 110.85 78.28 111.00 78.50C111.15 78.72 111.33 78.92 111.52 79.07C111.72 79.23 111.95 79.36 112.17 79.44C112.39 79.52 112.60 79.54 112.83 79.54C113.07 79.53 113.31 79.51 113.58 79.41C113.86 79.31 114.23 79.12 114.50 78.94C114.77 78.77 114.84 78.79 115.22 78.36C115.60 77.94 116.27 77.20 116.77 76.42C117.26 75.63 117.86 74.50 118.19 73.67C118.52 72.83 118.67 72.21 118.76 71.42C118.85 70.62 118.77 69.47 118.73 68.92C118.69 68.36 118.62 68.36 118.50 68.08C118.39 67.81 118.21 67.48 118.05 67.26C117.90 67.04 117.77 66.92 117.57 66.77C117.37 66.62 117.19 66.44 116.83 66.37Z M101.42 64.67C101.14 64.61 100.92 64.61 100.67 64.63C100.42 64.65 100.56 64.51 99.92 64.80C99.28 65.08 97.82 65.77 96.83 66.35C95.85 66.92 94.88 67.58 94.00 68.24C93.12 68.89 92.40 69.49 91.58 70.28C90.77 71.07 89.81 72.17 89.13 73.00C88.45 73.83 87.93 74.60 87.50 75.25C87.07 75.90 86.81 76.31 86.55 76.92C86.29 77.53 86.04 78.29 85.93 78.92C85.83 79.54 85.82 80.16 85.91 80.67C86.01 81.18 86.24 81.64 86.51 81.98C86.77 82.32 86.92 82.49 87.50 82.71C88.08 82.94 89.39 83.10 90.00 83.31C90.61 83.52 90.79 83.64 91.16 83.97C91.54 84.31 91.97 84.79 92.25 85.33C92.52 85.88 92.74 86.56 92.83 87.25C92.93 87.94 92.93 88.64 92.82 89.50C92.72 90.36 93.27 89.21 92.21 92.42C91.14 95.62 87.50 105.64 86.43 108.75C85.35 111.86 85.93 110.36 85.77 111.08C85.61 111.81 85.50 112.28 85.47 113.08C85.45 113.89 85.55 115.26 85.62 115.92C85.70 116.57 85.78 116.65 85.92 117.00C86.06 117.35 86.23 117.68 86.44 118.00C86.65 118.32 86.92 118.64 87.18 118.89C87.44 119.15 87.67 119.35 88.00 119.55C88.33 119.76 88.78 119.98 89.17 120.14C89.56 120.29 89.76 120.38 90.33 120.47C90.90 120.56 91.88 120.67 92.58 120.65C93.29 120.64 93.90 120.56 94.58 120.37C95.26 120.18 95.96 119.88 96.67 119.51C97.38 119.13 98.12 118.69 98.83 118.12C99.55 117.55 100.26 116.88 100.94 116.08C101.62 115.29 102.37 114.18 102.90 113.33C103.44 112.49 103.86 111.69 104.16 111.00C104.47 110.31 104.59 109.89 104.73 109.17C104.86 108.44 104.96 107.24 104.97 106.67C104.98 106.10 104.88 106.02 104.78 105.75C104.67 105.48 104.50 105.21 104.34 105.02C104.18 104.82 104.02 104.69 103.83 104.57C103.65 104.46 103.75 104.39 103.25 104.33C102.75 104.27 101.38 104.27 100.83 104.21C100.29 104.16 100.28 104.15 100.00 103.99C99.72 103.82 99.38 103.54 99.18 103.24C98.97 102.94 98.82 102.68 98.79 102.17C98.77 101.65 97.95 104.60 99.01 100.17C100.07 95.74 104.05 80.15 105.15 75.58C106.26 71.01 105.55 73.71 105.63 72.75C105.70 71.79 105.72 70.69 105.61 69.83C105.49 68.97 105.14 68.12 104.92 67.58C104.69 67.04 104.53 66.90 104.26 66.58C104.00 66.26 103.65 65.92 103.33 65.65C103.01 65.39 102.65 65.15 102.33 64.99C102.01 64.82 101.69 64.73 101.42 64.67Z"/></svg>
+    <p class="name">Syl's Cleaning</p>
+    <h1>Reliability in Professional Cleaning</h1>
+    <p class="since">Locally owned &amp; operated · Since 1977</p>
+    <a class="stars" href="https://www.google.com/maps/place/?q=place_id:ChIJuaOfLJBfBIgRh1MwdoSoQuU"><b>★★★★★</b> 4.9 on Google</a>
+  </header>
+
+  <div class="acts">
+    <a class="btn main" href="tel:+12623380783"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call us</a>
+    <a class="btn" href="sms:+12623380783"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-4.6 3.6A.9.9 0 0 1 2 20.9V5a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z"/></svg>Text</a>
+    <a class="btn" href="mailto:info@sylscleaning.com"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.4 8-5.4V7h-.4z"/></svg>Email</a>
+    <a class="btn quote" href="https://sylscleaning.com/contact/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm8 1.5V8h4.5zM8 12v2h8v-2zm0 4v2h6v-2z"/></svg>Request a free quote</a>
+    <a class="btn" id="save" href="/syls-cleaning.vcf" download="Syls-Cleaning.vcf" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm-8 9c0-4 3.6-7 8-7s8 3 8 7zM19 2h2v3h3v2h-3v3h-2V7h-3V5h3z"/></svg>Save to my contacts</a>
+  </div>
+  <p class="num">(262) 338-0783 · info@sylscleaning.com</p>
+
+  <section class="sec">
+    <h2>What we clean</h2>
+    <ul class="svc">
+      <li>Carpet</li><li>Upholstery</li><li>Tile &amp; grout</li><li>Floor care (strip &amp; wax)</li><li>Area rugs</li><li>Pet stains &amp; odors</li><li>Water damage</li>
+    </ul>
+    <p style="margin-top:12px;font-size:15px;color:var(--soft)">Homes, businesses and apartment communities. Truck-mounted hot water extraction, kid and pet safe once dry.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Hours</h2>
+    <div class="row"><span>Monday–Friday</span><span>8 AM – 5 PM</span></div>
+    <div class="row"><span>Saturday &amp; evenings</span><span>By appointment</span></div>
+  </section>
+
+  <section class="sec">
+    <h2>Serving</h2>
+    <p style="font-size:15px">Washington, Ozaukee, Waukesha and Dodge Counties, Wisconsin</p>
+  </section>
+
+  <section class="sec">
+    <p class="vet"><b>10% military discount</b> for active duty, veterans and their spouses, all year.</p>
+  </section>
+
+  <section class="sec links">
+    <h2>More</h2>
+    <a href="https://sylscleaning.com"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16 16 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.3 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.9A15.7 15.7 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4zm.3 5.9a15.7 15.7 0 0 0 1.3-3.9h3a8 8 0 0 1-4.3 3.9zm1.7-5.9a16 16 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><span>sylscleaning.com<small>Services, service areas and reviews</small></span></a>
+    <a href="https://search.google.com/local/writereview?placeid=ChIJuaOfLJBfBIgRh1MwdoSoQuU"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.2 3.4 1.4-6.8L2.1 9.1 9 8.3z"/></svg><span>Leave us a Google review<small>It means a lot to a local business</small></span></a>
+    <a href="https://www.facebook.com/sylscleaning/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4A22 22 0 0 0 14.3 4c-2.4 0-4.1 1.5-4.1 4.2v2.6H7.5V14h2.7v8z"/></svg><span>Follow us on Facebook<small>Recent jobs and seasonal offers</small></span></a>
+  </section>
+
+  <p class="foot">Syl's Cleaning · 3750 S River Rd, West Bend, WI 53095</p>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+  const save = document.getElementById('save');
+  const toast = document.getElementById('toast');
+  const show = m => { toast.textContent = m; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2600); };
+  save.addEventListener('click', async e => {
+    // Downloads are blocked inside embedded previews; copy the details there instead.
+    if (window.top !== window.self) {
+      e.preventDefault();
+      try { await navigator.clipboard.writeText("Syl's Cleaning\n(262) 338-0783\ninfo@sylscleaning.com\nsylscleaning.com"); show('Contact details copied'); }
+      catch (e) { show('Call (262) 338-0783 to save us'); }
+    }
+  });
+}
+</script>
+</body>
+</html>

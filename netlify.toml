@@ -1,2 +1,15 @@
 [build]
   publish = "dist"
+
+# Contact file behind the digital business card's "Save to my contacts" button
+[[headers]]
+  for = "/syls-cleaning.vcf"
+  [headers.values]
+    Content-Type = "text/vcard; charset=utf-8"
+    Content-Disposition = "attachment; filename=\"Syls-Cleaning.vcf\""
+
+# Digital business card is for texting customers only: keep it out of search results
+[[headers]]
+  for = "/card/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

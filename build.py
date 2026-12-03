@@ -579,6 +579,10 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
      ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in pages) + '</urlset>\n'
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+# Digital business card: hidden page for texting customers (not linked, not in sitemap, noindex)
+os.makedirs(os.path.join(DIST, 'card'), exist_ok=True)
+shutil.copy(os.path.join(ROOT, 'src/card.html'), os.path.join(DIST, 'card', 'index.html'))
+shutil.copy(os.path.join(ROOT, 'src/syls-cleaning.vcf'), DIST)
 # Netlify handles www -> sylscleaning.com (primary domain) automatically
 # Display path used in Google Ads text ads -> send anyone who types it to the quote page
 open(os.path.join(DIST, '_redirects'), 'w').write('/carpet-cleaning/free-quote  /contact/  301\n/carpet-cleaning/free-quote/  /contact/  301\n/carpet-cleaning  /carpet-upholstery/  301\n/carpet-cleaning/  /carpet-upholstery/  301\n')
