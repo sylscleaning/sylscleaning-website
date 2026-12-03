@@ -1,8 +1,9 @@
 BEGIN:VCARD
 VERSION:3.0
-N:;Syl's Cleaning;;;
-FN:Syl's Cleaning
+N:Seaman;Ben;;;
+FN:Ben Seaman
 ORG:Syl's Cleaning
+TITLE:Owner
 TEL;TYPE=WORK,VOICE:+12623380783
 EMAIL;TYPE=WORK:info@sylscleaning.com
 URL:https://sylscleaning.com
