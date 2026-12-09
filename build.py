@@ -254,7 +254,16 @@ home = head(
 write('/', home)
 
 # ---------------- SERVICE PAGES ----------------
-def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title, faq, items_heading='What we clean'):
+SERVICE_TOWNS = 'West Bend, Hartford, Germantown, Jackson, Cedarburg, Grafton, Mequon, Port Washington, Waukesha, Brookfield, Menomonee Falls, Pewaukee, Oconomowoc, Beaver Dam and Mayville'
+COUNTY_LINKS = [('/service-areas/washington-county/', 'Washington County'), ('/service-areas/ozaukee-county/', 'Ozaukee County'),
+                ('/service-areas/waukesha-county/', 'Waukesha County'), ('/service-areas/dodge-county/', 'Dodge County')]
+
+def where_section(noun):
+    chips = ''.join(f'<li><a href="{h}">{n}</a></li>' for h, n in COUNTY_LINKS)
+    return (f'<section class="wrap s area"><div><h2>Where we clean</h2><p class="sub">We provide {noun} for homes and businesses across '
+            f'southeastern Wisconsin, including {SERVICE_TOWNS} and the towns in between.</p></div><ul class="area-list">{chips}</ul></section>')
+
+def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title, faq, items_heading='What we clean', noun='cleaning'):
     checks = ''.join(f'<li class="check">{CHECK}<span>{i}</span></li>' for i in items)
     chips = ''
     if great:
@@ -274,6 +283,7 @@ def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title
 <div class="photo">{pic(img, alt)}</div>
 </div></section>
 <section class="wrap s"><h2>{items_heading}</h2><ul class="checks">{checks}</ul>{chips}</section>
+{where_section(noun)}
 <section class="wrap s"><h2>Common questions</h2><div class="faqs">{faq_html}</div></section>
 {cta(cta_title)}
 """ + footer()
@@ -296,7 +306,8 @@ service('/carpet-upholstery/', 'carpet',
      ('What areas do you serve?', f'We clean homes, businesses and apartment communities across {AREA_SHORT} in Wisconsin.'),
      ('Do you clean furniture as well as carpet?', 'Yes. We clean sofas, sectionals, chairs and mattresses, plus vehicle seats and carpet.'),
      ('Do you handle water damage?', f'Yes. If a leak, burst pipe or flooded basement soaks your carpet, call us at {PHONE}. We extract the water from the carpet and pad and clean the carpet so your home can get back to normal.'),
-     ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}. We&rsquo;ll reach out to schedule.')])
+     ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}. We&rsquo;ll reach out to schedule.')],
+    noun='carpet and upholstery cleaning')
 
 service('/tile-grout/', 'tile',
     "Tile & Grout Cleaning in Wisconsin | Syl's Cleaning",
@@ -310,7 +321,8 @@ service('/tile-grout/', 'tile',
     [('Why doesn&rsquo;t mopping get my grout clean?', 'Grout is porous, so dirt settles below the surface where a mop can&rsquo;t reach. Professional deep cleaning lifts it back out.'),
      ('How much does a cleaning cost?', 'Every job is different, so pricing depends on the size, the number of rooms or pieces and their condition. Request a free quote and we&rsquo;ll give you a clear price before any work starts.'),
      ('Do you clean commercial tile floors?', 'Yes. We clean tile for homes as well as spas, offices and other commercial spaces.'),
-     ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}.')])
+     ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}.')],
+    noun='tile and grout cleaning')
 
 service('/floor-care/', 'floor',
     "Floor Stripping & Waxing in Wisconsin | Syl's Cleaning",
@@ -325,7 +337,7 @@ service('/floor-care/', 'floor',
      ('How much does a cleaning cost?', 'Every job is different, so pricing depends on the size, the number of rooms or pieces and their condition. Request a free quote and we&rsquo;ll give you a clear price before any work starts.'),
      ('Do you offer recurring floor care?', 'Yes. We can do a one-time strip and wax or set up recurring service for apartment buildings and businesses.'),
      ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}.')],
-    items_heading='What&rsquo;s included')
+    items_heading='What&rsquo;s included', noun='floor stripping and waxing')
 
 service('/area-rugs/', 'rugs',
     "Area & Oriental Rug Cleaning in Wisconsin | Syl's Cleaning",
@@ -338,7 +350,8 @@ service('/area-rugs/', 'rugs',
     [('Do you clean oriental rugs?', 'Yes. We clean oriental and specialty rugs as well as everyday area rugs.'),
      ('Can you get pet odors out of rugs?', 'We treat pet stains and odors in area rugs, and our products are safe for kids and pets once dry.'),
      ('How much does a cleaning cost?', 'Every job is different, so pricing depends on the size, the number of rooms or pieces and their condition. Request a free quote and we&rsquo;ll give you a clear price before any work starts.'),
-     ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}.')])
+     ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}.')],
+    noun='area and oriental rug cleaning')
 
 # ---------------- COUNTY / SERVICE-AREA PAGES ----------------
 AREAS = [
