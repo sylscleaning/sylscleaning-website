@@ -16,7 +16,7 @@ LINKEDIN = 'https://www.linkedin.com/company/sylscleaning'
 PLACE_ID = 'ChIJuaOfLJBfBIgRh1MwdoSoQuU'
 GMAPS = f'https://www.google.com/maps/place/?q=place_id:{PLACE_ID}'
 REVIEW_URL = f'https://search.google.com/local/writereview?placeid={PLACE_ID}'
-RATING, REVIEWS = '4.9', '37'
+RATING, REVIEWS = '4.9', '41'
 HOURS = 'Mon&ndash;Fri 8 AM&ndash;5 PM'
 HOURS_NOTE = 'After 5 PM &amp; weekends by appointment'
 # About page photo: swap for the owner & crew photo when it's ready
@@ -199,15 +199,16 @@ def write(path, html):
 
 # Real Google reviews (verbatim; "..." marks shortened text). First name + last initial only.
 REVIEW_LIST = [
+    ('Ashley B.', 'Repeat customer &middot; carpet', 'We&rsquo;ve used Syl&rsquo;s for several years and are always very impressed with their work. We have two dogs and 3 kids so the carpets can get a bit out of control. The staff is always very friendly and considerate. Would highly recommend hiring them for carpet cleaning!'),
+    ('Lisa S.', 'Area rug &middot; pet odor', 'I contacted Syls to clean a 10 x 20 area rug that had cat spots on it. They were able to clean it and get the smell out. The were very accommodating and offered to pick up and drop off the area rug for me. I would highly recommend them.'),
+    ('Brett J.', 'Carpet cleaning', 'These guys are the best! Efficient, thorough and affordable. They are the best option for carpet cleaning in Washington County!'),
     ('Marianne S.', 'Whole-home carpet before a sale', 'Mike and Carson were on time, polite and professional. They did an amazing job cleaning the carpets in my entire home to get it ready for sale, even getting out tough stains and pet accidents. Very reasonably priced too - I highly recommend them!'),
     ('Todd W.', 'Church &amp; home carpet', 'Everything about Syl&rsquo;s is top notch. I was referred to them by our pastor where they did the carpet cleaning at our church in West Bend. &hellip; The crew that came to my house was courteous, professional and very accommodating. &hellip; Everything looks great; all spots removed and the carpet looks like new.'),
-    ('Darlene D.', 'Carpet cleaning', 'The office called to let us know when the cleaners would arrive. The people who came to clean were polite, careful and worked well together. They did an outstanding job. The carpet looks brand new!'),
     ('John S.', 'Repeat customer', 'Mike was very professional and did a outstanding job during his visit!!! Second time today another great job!!!'),
     ('Norma J.', 'Carpet cleaning', 'Always on time and does an awesome job. Some carpets look like there&rsquo;s no hope for them but the guys surprise me and the carpet looks fantastic. I would recommend Syl&rsquo;s to anyone that needs a good company to clean their carpets.'),
     ('Janet E.', 'Area rug', 'Terrific service with great pricing. Left my 9x12 area rug literally looking like new in less than 30 minutes. &hellip; I highly recommend Syl&rsquo;s and will use them again if I need furniture or carpets cleaned.'),
     ('Marissa H.', 'New home carpet &amp; rugs', 'Professional, effective, affordable. I used them to clean the carpets in a house I just bought and I was so satisfied that I brought my area rugs to them to be cleaned as well!'),
     ('David C.', 'Carpet cleaning', '2 years in a row I&rsquo;ve used them, very friendly and does a great job. So nice that they move the furniture, my wife is expecting and can&rsquo;t do these things when I&rsquo;m away. Very happy with their service. 5 stars all day.'),
-    ('Marilynn G.', 'Upholstery', 'Excellent work. So clean. Another upholstery cleaner could not get it clean.'),
 ]
 def review_cards(items):
     return ''.join(f'<figure class="review"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>'
@@ -376,7 +377,7 @@ SVC_LINKS = [('Carpet &amp; Upholstery Cleaning', '/carpet-upholstery/', 'Carpet
 
 # Local paragraph per county page, plus an optional review (index into REVIEW_LIST) from that county
 AREA_LOCAL = {
-    'washington-county': ('Syl&rsquo;s has been based in West Bend since 1977, so Washington County is home. Our shop is at 3750 S River Rd, and our crew cleans carpet, upholstery, tile and floors for families, businesses, churches and apartment communities across the county, from Kewaskum to Germantown. Because we&rsquo;re local, scheduling is easy, and after 5 PM and weekend appointments are available.', 1),
+    'washington-county': ('Syl&rsquo;s has been based in West Bend since 1977, so Washington County is home. Our shop is at 3750 S River Rd, and our crew cleans carpet, upholstery, tile and floors for families, businesses, churches and apartment communities across the county, from Kewaskum to Germantown. Because we&rsquo;re local, scheduling is easy, and after 5 PM and weekend appointments are available.', 2),
     'ozaukee-county': ('Ozaukee County is right next door to our West Bend shop, so Cedarburg, Grafton, Mequon and Port Washington are an easy drive for our crew. Every home and business gets the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
     'waukesha-county': ('From our shop in West Bend, our crew covers Waukesha County, from Menomonee Falls and Sussex to Brookfield, Pewaukee and Waukesha. Every home, office and apartment community gets the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
     'dodge-county': ('Dodge County borders Washington County, so Theresa, Lomira, Mayville and Beaver Dam are well within reach of our West Bend shop. Families, farms and businesses get the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
@@ -486,7 +487,7 @@ commercial = head(
 <section class="wrap s"><h2>Buildings we clean</h2><p class="sub">From a single office to a full apartment community.</p><div class="grid">{bld_html}</div></section>
 <section class="wrap s"><h2>Why businesses choose Syl&rsquo;s</h2><div class="grid">{why_html}</div></section>
 <section class="wrap s"><h2>Commercial projects we do</h2><p class="sub">The jobs businesses call us for most.</p><div class="grid">{comm_proj_html}</div></section>
-<section class="wrap s"><div class="reviews one">{review_cards([REVIEW_LIST[1]])}</div></section>
+<section class="wrap s"><div class="reviews one">{review_cards([REVIEW_LIST[4]])}</div></section>
 <section class="wrap s"><h2>Common questions</h2><div class="faqs">{comm_faq_html}</div></section>
 {cta('Need a cleaner building?', 'Tell us about your space and we&rsquo;ll put together a free quote.')}
 """ + footer()
