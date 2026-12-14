@@ -363,7 +363,7 @@ AREAS = [
      ['Mequon', 'Cedarburg', 'Grafton', 'Port Washington', 'Thiensville', 'Saukville', 'Fredonia', 'Belgium'],
      'From lakeshore homes in Port Washington and Mequon to shops and offices in Cedarburg and Grafton, we bring careful, reliable cleaning to Ozaukee County.'),
     ('waukesha-county', 'Waukesha County',
-     ['Menomonee Falls', 'Brookfield', 'Pewaukee', 'Oconomowoc', 'Sussex', 'Hartland', 'Lannon', 'Merton', 'Lisbon'],
+     ['Menomonee Falls', 'Brookfield', 'Elm Grove', 'Pewaukee', 'Oconomowoc', 'Sussex', 'Hartland', 'Lannon', 'Merton', 'Lisbon'],
      'From lake homes in Oconomowoc and Pewaukee to apartment communities and offices in Brookfield and Menomonee Falls, we clean carpet, tile and floors across northern Waukesha County.'),
     ('dodge-county', 'Dodge County',
      ['Beaver Dam', 'Mayville', 'Horicon', 'Juneau', 'Hustisford', 'Lomira', 'Fox Lake', 'Theresa'],
@@ -379,7 +379,7 @@ SVC_LINKS = [('Carpet &amp; Upholstery Cleaning', '/carpet-upholstery/', 'Carpet
 AREA_LOCAL = {
     'washington-county': ('Syl&rsquo;s has been based in West Bend since 1977, so Washington County is home. Our shop is at 3750 S River Rd, and our crew cleans carpet, upholstery, tile and floors for families, businesses, churches and apartment communities across the county, from Kewaskum to Germantown. Because we&rsquo;re local, scheduling is easy, and after 5 PM and weekend appointments are available.', 2),
     'ozaukee-county': ('Ozaukee County is right next door to our West Bend shop, so Cedarburg, Grafton, Mequon and Port Washington are an easy drive for our crew. Every home and business gets the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
-    'waukesha-county': ('From our shop in West Bend, our crew covers northern Waukesha County, from Menomonee Falls, Lannon and Sussex to Brookfield, Pewaukee, Hartland and Oconomowoc. Every home, office and apartment community gets the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
+    'waukesha-county': ('From our shop in West Bend, our crew covers northern Waukesha County, from Menomonee Falls, Lannon and Sussex to Brookfield, Elm Grove, Pewaukee, Hartland and Oconomowoc. Every home, office and apartment community gets the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
     'dodge-county': ('Dodge County borders Washington County, so Theresa, Lomira, Mayville and Beaver Dam are well within reach of our West Bend shop. Families, farms and businesses get the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
 }
 
