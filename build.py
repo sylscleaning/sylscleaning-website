@@ -477,10 +477,10 @@ COMM_PROJECTS = [
     ('rugs', 'Lobby &amp; entry rugs', 'Entry and lobby rugs cleaned to keep the first thing visitors see looking sharp.'),
 ]
 COMM_PHOTOS = [
-    ('syls-office-carpet.jpg', 'Syl&rsquo;s technician cleaning open office carpet with hot water extraction', 'Hot water extraction in an open office', 1050, 1400),
-    ('syls-office-hallway.jpg', 'Syl&rsquo;s technician cleaning office hallway carpet around printers and equipment', 'Office hallway carpet, worked around the equipment', 1050, 1400),
-    ('syls-vct-scrub.jpg', 'Syl&rsquo;s crew scrubbing VCT tile with a floor machine before waxing', 'Scrubbing VCT tile before fresh wax', 1050, 1400),
-    ('syls-apartment-lobby.jpg', 'Syl&rsquo;s technician cleaning apartment building hallway carpet by the mailboxes', 'Apartment lobby and hallway carpet', 1050, 1400),
+    ('syls-office-carpet.jpg', 'Syl&rsquo;s technician cleaning office carpet with hot water extraction at Industrial Balancing Services in Menomonee Falls', '<strong>Industrial Balancing Services, Menomonee Falls</strong>Hot water extraction in an open office', 1050, 1400),
+    ('syls-office-hallway.jpg', 'Syl&rsquo;s technician cleaning office hallway carpet at American Companies in West Bend', '<strong>American Companies, West Bend</strong>Office hallway carpet, worked around the equipment', 1050, 1400),
+    ('syls-vct-scrub.jpg', 'Syl&rsquo;s crew scrubbing VCT tile before waxing at Industrial Balancing Services in Menomonee Falls', '<strong>Industrial Balancing Services, Menomonee Falls</strong>Scrubbing VCT tile before fresh wax', 1050, 1400),
+    ('syls-apartment-lobby.jpg', 'Syl&rsquo;s technician cleaning apartment lobby carpet at Greenlink Apartments in Brown Deer', '<strong>Greenlink Apartments, Brown Deer</strong>Apartment lobby and hallway carpet', 1050, 1400),
 ]
 comm_proj_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON[k])}</span><h3>{t}</h3><p>{d}</p></div>' for k, t, d in COMM_PROJECTS)
 bld_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON["commercial"])}</span><h3>{t}</h3><p>{d}</p></div>' for t, d in BUILDINGS)

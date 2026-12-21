@@ -198,3 +198,4 @@ a.ccard:hover{box-shadow:0 8px 24px rgba(29,53,112,.12)}
 .gallery.two img{aspect-ratio:auto;height:380px}
 @media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery.two{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.gallery.two{grid-template-columns:1fr}.gallery.two img{height:280px}}
+.gallery figcaption strong{display:block;color:var(--d);font-weight:700;margin-bottom:2px}
