@@ -531,13 +531,15 @@ proj_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON[k])}</span><h
 VALUES = [('Locally owned', 'Owned and run from our shop at 3750 S River Rd in West Bend, by people who live and work here.'),
           ('Since 1977', 'Nearly 50 years of cleaning carpet, furniture and floors across southeastern Wisconsin.'),
           ('Reliability in professional cleaning', 'We show up on time, treat your home or building with care, and stand behind the work.')]
+ABOUT_LEAD = ('For nearly 50 years, Syl&rsquo;s has kept carpet, furniture and floors clean for families and businesses across southeastern Wisconsin. '
+              'We&rsquo;re locally owned and run from our shop in West Bend, and our crew shows up on time, treats every home and building with care, and stands behind the work.')
 def _cpic(name, alt, w, h, eager=False):
     base = name.rsplit('.', 1)[0]
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<picture><source type="image/webp" srcset="/assets/{base}-800.webp 800w, /assets/{base}-1400.webp {w}w" '
             f'sizes="(max-width: 860px) 92vw, 520px"><img src="/assets/{name}" alt="{alt}" width="{w}" height="{h}" {load} decoding="async"></picture>')
 ABOUT_COLLAGE = ('<div class="about-collage">'
-    f'<figure class="ac-main">{_cpic(ABOUT_IMG, ABOUT_ALT, 1400, 1050, True)}<figcaption>Our service van</figcaption></figure>'
+    f'<figure class="ac-main">{_cpic(ABOUT_IMG, ABOUT_ALT, 1400, 1050, True)}<figcaption>Our service vans</figcaption></figure>'
     f'<figure>{_cpic("syls-original-sign.jpg", "Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783", 1400, 1050)}<figcaption>The original Syl&rsquo;s sign</figcaption></figure>'
     f'<figure>{_cpic("syls-shop-west-bend.jpg", "Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend", 1050, 1400)}<figcaption>Our shop in West Bend</figcaption></figure>'
     '</div>')
@@ -554,8 +556,7 @@ about = head(
 <div class="hero-txt">
 <p class="eyebrow">Rooted in Wisconsin since 1977</p>
 <h1>Locally owned. Locally trusted.</h1>
-<p class="lead">Syl&rsquo;s has cleaned carpet, furniture and floors for families and businesses across southeastern Wisconsin since 1977. Today Syl&rsquo;s is owned by Ben Seaman and run from our shop at 3750 S River Rd in West Bend, with a crew that shows up on time, treats every home and building with care, and stands behind the work.</p>
-<p class="lead">We still have Syl&rsquo;s original hand-painted sign, with the same 338-0783 number customers call today.</p>
+<p class="lead">{ABOUT_LEAD}</p>
 </div>
 {ABOUT_COLLAGE}
 </div></section>
