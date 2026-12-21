@@ -223,3 +223,12 @@ a.ccard:hover{box-shadow:0 8px 24px rgba(29,53,112,.12)}
 @media (max-width:760px){.shop-split{grid-template-columns:1fr;gap:20px}}
 .hero-light .about-collage .ac-wide img{aspect-ratio:2.2/1;object-position:center 60%}
 .hero-light .about-collage .ac-main:not(.ac-wide) img{aspect-ratio:16/9}
+.hero.hero-light{align-items:stretch}
+.hero-light .hero-txt{background:var(--b);color:#fff;border-radius:24px;padding:48px;display:flex;flex-direction:column;justify-content:center}
+.hero-light .hero-txt .eyebrow,.hero-light .hero-txt h1,.hero-light .hero-txt .lead{color:#fff}
+.hero-light .hero-txt .eyebrow{opacity:.85}
+.hero-light .about-collage{align-self:center}
+.shop-split>div:last-child{background:var(--b);color:#fff;border-radius:24px;padding:44px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.shop-split>div:last-child h2,.shop-split>div:last-child .sub,.shop-split>div:last-child a{color:#fff}
+.shop-split>div:last-child .sub{opacity:.92}
+@media (max-width:760px){.hero-light .hero-txt,.shop-split>div:last-child{padding:28px 22px}}
