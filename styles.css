@@ -209,3 +209,7 @@ a.ccard:hover{box-shadow:0 8px 24px rgba(29,53,112,.12)}
 .about-collage .ac-main img{aspect-ratio:16/10}
 .about-collage figcaption{color:#fff;opacity:.85;font-size:14px;margin-top:6px}
 .hero-txt .lead+.lead{margin-top:14px}
+.about-collage .ac-wide img{aspect-ratio:16/9}
+.about-shop{margin:26px 0 0;max-width:340px}
+.about-shop img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.about-shop figcaption{color:#fff;opacity:.85;font-size:14px;margin-top:6px}

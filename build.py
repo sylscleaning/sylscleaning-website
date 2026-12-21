@@ -540,9 +540,10 @@ def _cpic(name, alt, w, h, eager=False):
             f'sizes="(max-width: 860px) 92vw, 520px"><img src="/assets/{name}" alt="{alt}" width="{w}" height="{h}" {load} decoding="async"></picture>')
 ABOUT_COLLAGE = ('<div class="about-collage">'
     f'<figure class="ac-main">{_cpic(ABOUT_IMG, ABOUT_ALT, 1400, 1050, True)}<figcaption>Our service vans</figcaption></figure>'
-    f'<figure>{_cpic("syls-original-sign.jpg", "Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783", 1400, 1050)}<figcaption>The original Syl&rsquo;s sign</figcaption></figure>'
-    f'<figure>{_cpic("syls-shop-west-bend.jpg", "Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend", 1050, 1400)}<figcaption>Our shop in West Bend</figcaption></figure>'
+    f'<figure class="ac-main ac-wide">{_cpic("syls-original-sign.jpg", "Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783", 1400, 1050)}<figcaption>The original Syl&rsquo;s sign</figcaption></figure>'
     '</div>')
+ABOUT_SHOP = (f'<figure class="about-shop">{_cpic("syls-shop-west-bend.jpg", "Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend", 1050, 1400)}'
+              '<figcaption>Our shop in West Bend</figcaption></figure>')
 ABOUT_PHOTOS = [
     ('syls-original-sign.jpg', 'Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783', 'Syl&rsquo;s original hand-painted sign', 1400, 1050),
     ('syls-shop-west-bend.jpg', 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend', 'Our shop: 3750 S River Rd, Unit 6, West Bend', 1050, 1400),
@@ -557,6 +558,7 @@ about = head(
 <p class="eyebrow">Rooted in Wisconsin since 1977</p>
 <h1>Locally owned. Locally trusted.</h1>
 <p class="lead">{ABOUT_LEAD}</p>
+{ABOUT_SHOP}
 </div>
 {ABOUT_COLLAGE}
 </div></section>
