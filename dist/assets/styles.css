@@ -202,3 +202,10 @@ a.ccard:hover{box-shadow:0 8px 24px rgba(29,53,112,.12)}
 .pc-photo{margin:22px 0 0;max-width:440px}
 .pc-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
 .photo.photo-43 img{height:auto;aspect-ratio:4/3}
+.about-collage{flex:1 1 400px;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-collage figure{margin:0}
+.about-collage .ac-main{grid-column:1/-1}
+.about-collage img{width:100%;height:auto;display:block;object-fit:cover;border-radius:16px;aspect-ratio:1/1}
+.about-collage .ac-main img{aspect-ratio:16/10}
+.about-collage figcaption{color:#fff;opacity:.85;font-size:14px;margin-top:6px}
+.hero-txt .lead+.lead{margin-top:14px}

@@ -531,6 +531,16 @@ proj_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON[k])}</span><h
 VALUES = [('Locally owned', 'Owned and run from our shop at 3750 S River Rd in West Bend, by people who live and work here.'),
           ('Since 1977', 'Nearly 50 years of cleaning carpet, furniture and floors across southeastern Wisconsin.'),
           ('Reliability in professional cleaning', 'We show up on time, treat your home or building with care, and stand behind the work.')]
+def _cpic(name, alt, w, h, eager=False):
+    base = name.rsplit('.', 1)[0]
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<picture><source type="image/webp" srcset="/assets/{base}-800.webp 800w, /assets/{base}-1400.webp {w}w" '
+            f'sizes="(max-width: 860px) 92vw, 520px"><img src="/assets/{name}" alt="{alt}" width="{w}" height="{h}" {load} decoding="async"></picture>')
+ABOUT_COLLAGE = ('<div class="about-collage">'
+    f'<figure class="ac-main">{_cpic(ABOUT_IMG, ABOUT_ALT, 1400, 1050, True)}<figcaption>Our service van</figcaption></figure>'
+    f'<figure>{_cpic("syls-original-sign.jpg", "Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783", 1400, 1050)}<figcaption>The original Syl&rsquo;s sign</figcaption></figure>'
+    f'<figure>{_cpic("syls-shop-west-bend.jpg", "Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend", 1050, 1400)}<figcaption>Our shop in West Bend</figcaption></figure>'
+    '</div>')
 ABOUT_PHOTOS = [
     ('syls-original-sign.jpg', 'Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783', 'Syl&rsquo;s original hand-painted sign', 1400, 1050),
     ('syls-shop-west-bend.jpg', 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend', 'Our shop: 3750 S River Rd, Unit 6, West Bend', 1050, 1400),
@@ -542,14 +552,13 @@ about = head(
     '/about/', ABOUT_IMG) + header('about') + f"""
 <section class="wrap hero-wrap"><div class="hero">
 <div class="hero-txt">
-<p class="eyebrow">About Syl&rsquo;s</p>
+<p class="eyebrow">Rooted in Wisconsin since 1977</p>
 <h1>Locally owned. Locally trusted.</h1>
-<p class="lead">Syl&rsquo;s has been cleaning carpet, furniture and floors for families and businesses in southeastern Wisconsin since 1977. Today Syl&rsquo;s is owned by Ben Seaman and run from our shop in West Bend, with a crew that takes pride in doing the job right.</p>
+<p class="lead">Syl&rsquo;s has cleaned carpet, furniture and floors for families and businesses across southeastern Wisconsin since 1977. Today Syl&rsquo;s is owned by Ben Seaman and run from our shop at 3750 S River Rd in West Bend, with a crew that shows up on time, treats every home and building with care, and stands behind the work.</p>
+<p class="lead">We still have Syl&rsquo;s original hand-painted sign, with the same 338-0783 number customers call today.</p>
 </div>
-<div class="photo photo-43">{pic(ABOUT_IMG, ABOUT_ALT)}<div class="seal">{B.badge(150)}</div></div>
+{ABOUT_COLLAGE}
 </div></section>
-<section class="wrap s"><div class="grid">{values_html}</div></section>
-<section class="wrap s" id="history"><h2>Rooted in Wisconsin since 1977</h2><p class="sub">We still have Syl&rsquo;s original hand-painted sign at the shop, with the same 338-0783 number customers call today. You&rsquo;ll find us at 3750 S River Rd, Unit 6, in West Bend.</p>{gallery(ABOUT_PHOTOS, 'gallery two')}</section>
 <section class="wrap s" id="reviews"><h2>What our customers say</h2><p class="sub"><span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {RATING} stars from {REVIEWS} Google reviews</p><div class="reviews">{review_cards(REVIEW_LIST)}</div><p class="more-link"><a href="{GMAPS}" target="_blank" rel="noopener">Read all {REVIEWS} reviews on Google &rarr;</a> &nbsp;&middot;&nbsp; <a href="{REVIEW_URL}" target="_blank" rel="noopener">Leave a review &rarr;</a></p></section>
 <section class="wrap s"><h2>Projects we do</h2><p class="sub">The jobs our customers call us for most.</p><div class="grid">{proj_html}</div></section>
 {cta('Ready for a cleaner space?', 'Send us a quick request and we&rsquo;ll reach out to schedule.')}
