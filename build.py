@@ -532,7 +532,9 @@ VALUES = [('Locally owned', 'Owned and run from our shop at 3750 S River Rd in W
           ('Since 1977', 'Nearly 50 years of cleaning carpet, furniture and floors across southeastern Wisconsin.'),
           ('Reliability in professional cleaning', 'We show up on time, treat your home or building with care, and stand behind the work.')]
 ABOUT_LEAD = ('For nearly 50 years, Syl&rsquo;s has kept carpet, furniture and floors clean for families and businesses across southeastern Wisconsin. '
-              'We&rsquo;re locally owned and run from our shop in West Bend, and our crew shows up on time, treats every home and building with care, and stands behind the work.')
+              'We&rsquo;re locally owned, and our crew shows up on time, treats every home and building with care, and stands behind the work.')
+ABOUT_SHOP_TXT = ('Our crew heads out from our shop at 3750 S River Rd, Unit 6, in West Bend, to homes and businesses across '
+                  'Washington, Ozaukee and Dodge Counties and northern Waukesha County.')
 def _cpic(name, alt, w, h, eager=False):
     base = name.rsplit('.', 1)[0]
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -543,7 +545,7 @@ ABOUT_COLLAGE = ('<div class="about-collage">'
     f'<figure class="ac-main ac-wide">{_cpic("syls-original-sign.jpg", "Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783", 1400, 1050)}<figcaption>The original Syl&rsquo;s sign</figcaption></figure>'
     '</div>')
 ABOUT_SHOP = (f'<figure class="about-shop">{_cpic("syls-shop-west-bend.jpg", "Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend", 1050, 1400)}'
-              '<figcaption>Our shop in West Bend</figcaption></figure>')
+              '</figure>')
 ABOUT_PHOTOS = [
     ('syls-original-sign.jpg', 'Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783', 'Syl&rsquo;s original hand-painted sign', 1400, 1050),
     ('syls-shop-west-bend.jpg', 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend', 'Our shop: 3750 S River Rd, Unit 6, West Bend', 1050, 1400),
@@ -553,15 +555,15 @@ about = head(
     "About Us & Reviews | Syl's Cleaning, West Bend WI",
     f"Locally owned in West Bend, WI since 1977 and rated {RATING} stars from {REVIEWS} Google reviews. Meet Syl's and see what our customers say.",
     '/about/', ABOUT_IMG) + header('about') + f"""
-<section class="wrap hero-wrap"><div class="hero">
+<section class="wrap hero-wrap"><div class="hero hero-light">
 <div class="hero-txt">
 <p class="eyebrow">Rooted in Wisconsin since 1977</p>
 <h1>Locally owned. Locally trusted.</h1>
 <p class="lead">{ABOUT_LEAD}</p>
-{ABOUT_SHOP}
 </div>
 {ABOUT_COLLAGE}
 </div></section>
+<section class="wrap s" id="shop"><div class="shop-split">{ABOUT_SHOP}<div><h2>Our shop in West Bend</h2><p class="sub">{ABOUT_SHOP_TXT}</p><p class="more-link" style="text-align:left"><a href="{GMAPS}" target="_blank" rel="noopener">Get directions &rarr;</a></p></div></div></section>
 <section class="wrap s" id="reviews"><h2>What our customers say</h2><p class="sub"><span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {RATING} stars from {REVIEWS} Google reviews</p><div class="reviews">{review_cards(REVIEW_LIST)}</div><p class="more-link"><a href="{GMAPS}" target="_blank" rel="noopener">Read all {REVIEWS} reviews on Google &rarr;</a> &nbsp;&middot;&nbsp; <a href="{REVIEW_URL}" target="_blank" rel="noopener">Leave a review &rarr;</a></p></section>
 <section class="wrap s"><h2>Projects we do</h2><p class="sub">The jobs our customers call us for most.</p><div class="grid">{proj_html}</div></section>
 {cta('Ready for a cleaner space?', 'Send us a quick request and we&rsquo;ll reach out to schedule.')}

@@ -213,3 +213,13 @@ a.ccard:hover{box-shadow:0 8px 24px rgba(29,53,112,.12)}
 .about-shop{margin:26px 0 0;max-width:340px}
 .about-shop img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
 .about-shop figcaption{color:#fff;opacity:.85;font-size:14px;margin-top:6px}
+.hero.hero-light{background:none;color:var(--d);padding:24px 0}
+.hero-light .eyebrow{color:var(--b)}
+.hero-light h1{color:var(--d)}
+.hero-light .lead{color:var(--t)}
+.hero-light .about-collage figcaption{color:var(--t);opacity:1}
+.shop-split{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:40px;align-items:center}
+.shop-split .about-shop{margin:0;max-width:none}
+@media (max-width:760px){.shop-split{grid-template-columns:1fr;gap:20px}}
+.hero-light .about-collage .ac-wide img{aspect-ratio:2.2/1;object-position:center 60%}
+.hero-light .about-collage .ac-main:not(.ac-wide) img{aspect-ratio:16/9}
