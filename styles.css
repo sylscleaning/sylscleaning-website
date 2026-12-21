@@ -190,3 +190,11 @@ a.ccard:hover{box-shadow:0 8px 24px rgba(29,53,112,.12)}
 .map-lg{margin-top:0}
 .map-lg iframe{height:320px}
 @media (max-width:600px){.contact-cards{grid-template-columns:1fr 1fr;gap:10px}.ccard{padding:16px;border-radius:14px}.ccard strong{font-size:15px}.ccard span{font-size:13px}}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block;background:var(--g)}
+.gallery figcaption{font-size:15px;color:var(--t);margin-top:10px;line-height:1.4}
+.gallery.two{grid-template-columns:1.33fr 1fr;max-width:900px}
+.gallery.two img{aspect-ratio:auto;height:380px}
+@media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery.two{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.gallery.two{grid-template-columns:1fr}.gallery.two img{height:280px}}

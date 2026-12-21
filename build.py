@@ -195,6 +195,17 @@ def pic(name, alt, extra=''):
             f'sizes="(max-width: 860px) 100vw, 600px">'
             f'<img src="/assets/{name}" alt="{alt}" width="1400" height="1046" fetchpriority="high" decoding="async"{extra}></picture>')
 
+def gallery(photos, cls='gallery'):
+    """Real job photos: (file, alt, caption, width, height). Lazy-loaded, captioned."""
+    figs = ''
+    for name, alt, cap, w, h in photos:
+        base = name.rsplit('.', 1)[0]
+        figs += (f'<figure><picture><source type="image/webp" srcset="/assets/{base}-800.webp 800w, /assets/{base}-1400.webp {w}w" '
+                 f'sizes="(max-width: 600px) 92vw, (max-width: 860px) 46vw, 300px">'
+                 f'<img src="/assets/{name}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>'
+                 f'<figcaption>{cap}</figcaption></figure>')
+    return f'<div class="{cls}">{figs}</div>'
+
 def write(path, html):
     out = os.path.join(DIST, path.strip('/'), 'index.html') if path != '/' else os.path.join(DIST, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -465,6 +476,12 @@ COMM_PROJECTS = [
     ('tile', 'Restroom &amp; kitchen tile', 'Grout lines in high-traffic restrooms, break rooms and kitchens brought back to bright.'),
     ('rugs', 'Lobby &amp; entry rugs', 'Entry and lobby rugs cleaned to keep the first thing visitors see looking sharp.'),
 ]
+COMM_PHOTOS = [
+    ('syls-office-carpet.jpg', 'Syl&rsquo;s technician cleaning open office carpet with hot water extraction', 'Hot water extraction in an open office', 1050, 1400),
+    ('syls-office-hallway.jpg', 'Syl&rsquo;s technician cleaning office hallway carpet around printers and equipment', 'Office hallway carpet, worked around the equipment', 1050, 1400),
+    ('syls-vct-scrub.jpg', 'Syl&rsquo;s crew scrubbing VCT tile with a floor machine before waxing', 'Scrubbing VCT tile before fresh wax', 1050, 1400),
+    ('syls-apartment-lobby.jpg', 'Syl&rsquo;s technician cleaning apartment building hallway carpet by the mailboxes', 'Apartment lobby and hallway carpet', 1050, 1400),
+]
 comm_proj_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON[k])}</span><h3>{t}</h3><p>{d}</p></div>' for k, t, d in COMM_PROJECTS)
 bld_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON["commercial"])}</span><h3>{t}</h3><p>{d}</p></div>' for t, d in BUILDINGS)
 why_html = ''.join(f'<div class="step"><span class="step-n">{CHECK.replace("#2A4C9E", "#fff")}</span><h3>{t}</h3><p>{d}</p></div>' for t, d in WHY)
@@ -473,7 +490,7 @@ comm_faq_html = ''.join(f'<details class="faq"><summary>{q}</summary><p>{a}</p><
 commercial = head(
     "Commercial Carpet & Floor Cleaning in Wisconsin | Syl's",
     "Commercial & post-construction carpet, tile and floor cleaning for offices, apartments and churches in SE Wisconsin. After-hours available. Free quotes.",
-    '/commercial/', 'syls-floor.jpg', comm_schema) + header('commercial') + f"""
+    '/commercial/', 'syls-commercial-van.jpg', comm_schema) + header('commercial') + f"""
 <section class="wrap hero-wrap"><div class="hero">
 <div class="hero-txt">
 <p class="eyebrow">Commercial cleaning</p>
@@ -481,9 +498,10 @@ commercial = head(
 <p class="lead">Clean carpet and floors make a strong first impression. We keep offices, apartment communities, churches and businesses looking their best, on a schedule that works around you.</p>
 {btns()}
 </div>
-<div class="photo">{pic("syls-floor.jpg", "Freshly cleaned commercial hallway floor")}</div>
+<div class="photo">{pic("syls-commercial-van.jpg", "Syl&rsquo;s Carpet &amp; Upholstery Cleaning van on a commercial carpet cleaning job at an apartment building")}</div>
 </div></section>
 <section class="wrap s"><h2>What we clean for businesses</h2><ul class="checks">{comm_checks}</ul></section>
+<section class="wrap s" id="our-work"><h2>Recent commercial work</h2><p class="sub">Real jobs by our crew, not stock photos.</p>{gallery(COMM_PHOTOS)}</section>
 <section class="wrap s" id="post-construction"><div class="split">
 <div><p class="eyebrow-d">New homes &middot; Remodels &middot; Contractor work</p><h2>Post-construction cleaning</h2>
 <p class="sub">Construction leaves more behind than you can see. Drywall dust, sawdust and grit settle deep into new carpet and grout lines, and work boots track it across every floor. Before anyone moves in, or before the final walkthrough, we deep-clean the carpet and floors so the space looks as new as it is.</p></div>
@@ -512,6 +530,10 @@ proj_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON[k])}</span><h
 VALUES = [('Locally owned', 'Owned and run from our shop at 3750 S River Rd in West Bend, by people who live and work here.'),
           ('Since 1977', 'Nearly 50 years of cleaning carpet, furniture and floors across southeastern Wisconsin.'),
           ('Reliability in professional cleaning', 'We show up on time, treat your home or building with care, and stand behind the work.')]
+ABOUT_PHOTOS = [
+    ('syls-original-sign.jpg', 'Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783', 'Syl&rsquo;s original hand-painted sign', 1400, 1050),
+    ('syls-shop-west-bend.jpg', 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend', 'Our shop: 3750 S River Rd, Unit 6, West Bend', 1050, 1400),
+]
 values_html = ''.join(f'<div class="step"><span class="step-n">{CHECK.replace("#2A4C9E", "#fff")}</span><h3>{t}</h3><p>{d}</p></div>' for t, d in VALUES)
 about = head(
     "About Us & Reviews | Syl's Cleaning, West Bend WI",
@@ -527,6 +549,7 @@ about = head(
 <div class="photo">{pic(ABOUT_IMG, ABOUT_ALT)}<div class="seal">{B.badge(150)}</div></div>
 </div></section>
 <section class="wrap s"><div class="grid">{values_html}</div></section>
+<section class="wrap s" id="history"><h2>Rooted in West Bend since 1977</h2><p class="sub">We still have Syl&rsquo;s original hand-painted sign at the shop, with the same 338-0783 number customers call today. You&rsquo;ll find us at 3750 S River Rd, Unit 6, in West Bend.</p>{gallery(ABOUT_PHOTOS, 'gallery two')}</section>
 <section class="wrap s" id="reviews"><h2>What our customers say</h2><p class="sub"><span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {RATING} stars from {REVIEWS} Google reviews</p><div class="reviews">{review_cards(REVIEW_LIST)}</div><p class="more-link"><a href="{GMAPS}" target="_blank" rel="noopener">Read all {REVIEWS} reviews on Google &rarr;</a> &nbsp;&middot;&nbsp; <a href="{REVIEW_URL}" target="_blank" rel="noopener">Leave a review &rarr;</a></p></section>
 <section class="wrap s"><h2>Projects we do</h2><p class="sub">The jobs our customers call us for most.</p><div class="grid">{proj_html}</div></section>
 {cta('Ready for a cleaner space?', 'Send us a quick request and we&rsquo;ll reach out to schedule.')}
