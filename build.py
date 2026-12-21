@@ -17,16 +17,17 @@ PLACE_ID = 'ChIJuaOfLJBfBIgRh1MwdoSoQuU'
 GMAPS = f'https://www.google.com/maps/place/?q=place_id:{PLACE_ID}'
 REVIEW_URL = f'https://search.google.com/local/writereview?placeid={PLACE_ID}'
 YELP = 'https://www.yelp.com/biz/syls-carpet-and-upholstery-cleaning-west-bend-2'
-NORTH_WAUKESHA = ['Menomonee Falls', 'Brookfield', 'Elm Grove', 'Pewaukee', 'Oconomowoc', 'Sussex', 'Hartland', 'Lannon', 'Merton', 'Lisbon']
+NORTH_WAUKESHA = ['Menomonee Falls', 'Brookfield', 'Elm Grove', 'Pewaukee', 'Oconomowoc', 'Sussex', 'Hartland', 'Lannon', 'Merton', 'Lisbon', 'Butler', 'Delafield']
+NORTH_SHORE = ['Whitefish Bay', 'Fox Point', 'River Hills', 'Bayside', 'Brown Deer', 'Glendale']
 RATING, REVIEWS = '4.9', '43'
 HOURS = 'Mon&ndash;Fri 8 AM&ndash;5 PM'
 HOURS_NOTE = 'After 5 PM &amp; weekends by appointment'
 # About page photo: swap for the owner & crew photo when it's ready
 ABOUT_IMG = 'syls-van-side.jpg'
 ABOUT_ALT = 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning van at the West Bend shop, established 1977'
-AREA = 'Washington, Ozaukee and Dodge Counties and northern Waukesha County'
+AREA = "Washington, Ozaukee and Dodge Counties, northern Waukesha County and Milwaukee's North Shore"
 COUNTIES = ['Washington County', 'Ozaukee County', 'Waukesha County', 'Dodge County']
-AREA_LINKS = [('/service-areas/' + c.lower().replace(' ', '-') + '/', c) for c in COUNTIES]
+AREA_LINKS = [('/service-areas/' + c.lower().replace(' ', '-') + '/', c) for c in COUNTIES] + [('/service-areas/north-shore/', 'North Shore')]
 
 P = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src/brand/wordmark_path.txt')).read()
 P = re.sub(r'(\d+\.\d)\d', r'\1', P)
@@ -84,7 +85,7 @@ SCHEMA = {
     "sameAs": ["https://www.facebook.com/sylscleaning/", "https://www.linkedin.com/company/sylscleaning", YELP, GMAPS],
     "priceRange": "$$",
     "areaServed": [{"@type": "AdministrativeArea", "name": c + ", WI"} for c in COUNTIES if c != 'Waukesha County'] +
-                  [{"@type": "City", "name": t + ", WI"} for t in NORTH_WAUKESHA],
+                  [{"@type": "City", "name": t + ", WI"} for t in NORTH_WAUKESHA + NORTH_SHORE],
     "hasOfferCatalog": {
         "@type": "OfferCatalog", "name": "Cleaning services",
         "itemListElement": [
@@ -305,7 +306,7 @@ def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title
 """ + footer()
     write(path, html)
 
-AREA_SHORT = 'Washington, Ozaukee and Dodge Counties and northern Waukesha County'
+AREA_SHORT = AREA
 service('/carpet-upholstery/', 'carpet',
     "Carpet & Upholstery Cleaning in Wisconsin | Syl's Cleaning",
     'Carpet &amp; Upholstery Cleaning',
@@ -378,12 +379,15 @@ AREAS = [
      ['Mequon', 'Cedarburg', 'Grafton', 'Port Washington', 'Thiensville', 'Saukville', 'Fredonia', 'Belgium'],
      'From lakeshore homes in Port Washington and Mequon to shops and offices in Cedarburg and Grafton, we bring careful, reliable cleaning to Ozaukee County.'),
     ('waukesha-county', 'Waukesha County',
-     ['Menomonee Falls', 'Brookfield', 'Elm Grove', 'Pewaukee', 'Oconomowoc', 'Sussex', 'Hartland', 'Lannon', 'Merton', 'Lisbon'],
+     NORTH_WAUKESHA,
      'From lake homes in Oconomowoc and Pewaukee to apartment communities and offices in Brookfield and Menomonee Falls, we clean carpet, tile and floors across northern Waukesha County.'),
     ('dodge-county', 'Dodge County',
      ['Beaver Dam', 'Mayville', 'Horicon', 'Juneau', 'Hustisford', 'Lomira', 'Fox Lake', 'Theresa'],
      'From homes in Beaver Dam and Mayville to businesses in Horicon and Juneau, Dodge County families and businesses count on us for a thorough clean.'),
+    ('north-shore', 'the North Shore', NORTH_SHORE,
+     'From lakefront homes in Fox Point, River Hills and Whitefish Bay to offices and apartment communities in Glendale and Brown Deer, we bring careful, reliable cleaning to Milwaukee&rsquo;s North Shore.'),
 ]
+AREA_IN = {'north-shore': 'on the North Shore'}
 SVC_LINKS = [('Carpet &amp; Upholstery Cleaning', '/carpet-upholstery/', 'Carpet, sofas, sectionals, chairs and mattresses.'),
              ('Tile &amp; Grout Cleaning', '/tile-grout/', 'Kitchens, bathrooms, showers and entryways.'),
              ('Floor Care (Strip &amp; Wax)', '/floor-care/', 'Vinyl and VCT floors, hallways, lobbies and offices.'),
@@ -394,8 +398,9 @@ SVC_LINKS = [('Carpet &amp; Upholstery Cleaning', '/carpet-upholstery/', 'Carpet
 AREA_LOCAL = {
     'washington-county': ('Syl&rsquo;s has been based in West Bend since 1977, so Washington County is home. Our shop is at 3750 S River Rd, and our crew cleans carpet, upholstery, tile and floors for families, businesses, churches and apartment communities across the county, from Kewaskum to Germantown. Because we&rsquo;re local, scheduling is easy, and after 5 PM and weekend appointments are available.', 2),
     'ozaukee-county': ('Ozaukee County is right next door to our West Bend shop, so Cedarburg, Grafton, Mequon and Port Washington are an easy drive for our crew. Every home and business gets the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
-    'waukesha-county': ('From our shop in West Bend, our crew covers northern Waukesha County, from Menomonee Falls, Lannon and Sussex to Brookfield, Elm Grove, Pewaukee, Hartland and Oconomowoc. Every home, office and apartment community gets the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
+    'waukesha-county': ('From our shop in West Bend, our crew covers northern Waukesha County, from Menomonee Falls, Butler, Lannon and Sussex to Brookfield, Elm Grove, Pewaukee, Hartland, Delafield and Oconomowoc. Every home, office and apartment community gets the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
     'dodge-county': ('Dodge County borders Washington County, so Theresa, Lomira, Mayville and Beaver Dam are well within reach of our West Bend shop. Families, farms and businesses get the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
+    'north-shore': ('From our shop in West Bend, our crew covers Milwaukee&rsquo;s North Shore, from Brown Deer and River Hills to Bayside, Fox Point, Glendale and Whitefish Bay. Every home, office and apartment community gets the same truck-mounted equipment and careful work, and after 5 PM and weekend appointments are available.', None),
 }
 
 for slug, name, towns, intro in AREAS:
@@ -405,36 +410,40 @@ for slug, name, towns, intro in AREAS:
     town_list = ', '.join(towns[:-1]) + ' and ' + towns[-1]
     svc_html = ''.join(f'<a class="card" href="{h}"><h3>{t}</h3><p>{d}</p><span class="more">Learn more &rarr;</span></a>' for t, h, d in SVC_LINKS)
     towns_html = ''.join(f'<li>{t}</li>' for t in towns)
-    others = ' &middot; '.join(f'<a href="{h}">{n}</a>' for h, n in AREA_LINKS if n != name)
+    others = ' &middot; '.join(f'<a href="{h}">{n}</a>' for h, n in AREA_LINKS if h != path)
+    inn = AREA_IN.get(slug, f'in {name}')
+    home_name = name.replace('the ', '')
     faq = [((f'Which parts of {name} do you serve?', f'We serve northern Waukesha County, including {town_list}. Not sure if we reach you? Just call {PHONE}.')
             if slug == 'waukesha-county' else
+            (f'Which parts of {name} do you serve?', f'We serve {town_list}. Not sure if we reach you? Just call {PHONE}.')
+            if slug == 'north-shore' else
             (f'Do you serve all of {name}?', f'Yes. We clean homes, businesses and apartment communities throughout {name}, including {town_list}. Not sure if we reach you? Just call {PHONE}.')),
-           (f'What do you clean in {name}?', 'Carpet and upholstery (including sofas, chairs and mattresses), tile and grout, hard floors with strip and wax, and area rugs, including oriental rugs.'),
+           (f'What do you clean {inn}?', 'Carpet and upholstery (including sofas, chairs and mattresses), tile and grout, hard floors with strip and wax, and area rugs, including oriental rugs.'),
            ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}. We&rsquo;ll reach out to schedule a time that works for you.')]
     faq_html = ''.join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
     clean = lambda s: re.sub('&amp;', '&', re.sub('&rsquo;', "'", s))
     extra = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Service", "name": f"Carpet, upholstery, tile and floor cleaning in {name}, WI",
+        {"@type": "Service", "name": f"Carpet, upholstery, tile and floor cleaning {inn}, WI",
          "provider": {"@id": SITE + "/#business"},
          "areaServed": [{"@type": "City", "name": t + ", WI"} for t in towns]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in faq]}]}
-    html = head(f"Carpet Cleaning in {name}, WI | Syl's Cleaning",
+    html = head(f"Carpet Cleaning {inn}, WI | Syl's Cleaning",
                 f"Carpet, upholstery, tile & floor cleaning in {towns[0]}, {towns[1]}, {towns[2]} and all of {name}, WI. Locally owned since 1977. Free quotes.",
                 path, extra_schema=extra) + header('') + f"""
 <section class="wrap hero-wrap"><div class="hero">
 <div class="hero-txt">
 <p class="eyebrow">Service area</p>
-<h1>Carpet Cleaning in {name}</h1>
+<h1>Carpet Cleaning {inn}</h1>
 <p class="lead">{intro}</p>
 {btns()}
 </div>
-<div class="photo">{pic("syls-carpet.jpg", f"Syl&rsquo;s technician cleaning carpet in a {name} home")}<div class="seal">{B.badge(150)}</div></div>
+<div class="photo">{pic("syls-carpet.jpg", f"Syl&rsquo;s technician cleaning carpet in a {home_name} home")}<div class="seal">{B.badge(150)}</div></div>
 </div></section>
-<section class="wrap s"><h2>Your local carpet cleaner in {name}</h2><p class="sub">{local_txt}</p>{local_rev_html}</section>
-<section class="wrap s"><h2>Services in {name}</h2><p class="sub">Locally owned &amp; operated since 1977. Reliability in professional cleaning.</p><div class="grid">{svc_html}</div></section>
+<section class="wrap s"><h2>Your local carpet cleaner {inn}</h2><p class="sub">{local_txt}</p>{local_rev_html}</section>
+<section class="wrap s"><h2>Services {inn}</h2><p class="sub">Locally owned &amp; operated since 1977. Reliability in professional cleaning.</p><div class="grid">{svc_html}</div></section>
 <section class="wrap s area"><div><h2>Communities we serve</h2><p class="sub">Homes, businesses and apartment communities in and around:</p></div><ul class="area-list">{towns_html}</ul></section>
 <section class="wrap s"><h2>Common questions</h2><div class="faqs">{faq_html}</div><p class="sub" style="margin-top:22px">We also serve {others}.</p></section>
-{cta(f'Ready for a cleaner space in {name}?', 'Send us a quick request and we&rsquo;ll reach out to schedule.')}
+{cta(f'Ready for a cleaner space {inn}?', 'Send us a quick request and we&rsquo;ll reach out to schedule.')}
 """ + footer()
     write(path, html)
 
@@ -534,7 +543,7 @@ VALUES = [('Locally owned', 'Owned and run from our shop at 3750 S River Rd in W
 ABOUT_LEAD = ('For nearly 50 years, Syl&rsquo;s has kept carpet, furniture and floors clean for families and businesses across southeastern Wisconsin. '
               'We&rsquo;re locally owned, and our crew shows up on time, treats every home and building with care, and stands behind the work.')
 ABOUT_SHOP_TXT = ('Our crew heads out from our shop at 3750 S River Rd, Unit 6, in West Bend, to homes and businesses across '
-                  'Washington, Ozaukee and Dodge Counties and northern Waukesha County.')
+                  f'{AREA}.')
 def _cpic(name, alt, w, h, eager=False):
     base = name.rsplit('.', 1)[0]
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -651,7 +660,7 @@ llms = f"""# Syl's Cleaning (Syl's Carpet & Upholstery Cleaning)
 - Phone: {PHONE}
 - Email: {EMAIL}
 - Website: {SITE}/
-- Service area: {AREA}, Wisconsin (not New Berlin, Waukesha city, Muskego, Mukwonago or other southern Waukesha County towns)
+- Service area: {AREA}, Wisconsin (not the city of Milwaukee, Shorewood, New Berlin, Waukesha city, Muskego, Mukwonago or other southern Waukesha County towns)
 - Towns served include: {', '.join(t for _, _, ts, _ in AREAS for t in ts)}
 
 ## Services
