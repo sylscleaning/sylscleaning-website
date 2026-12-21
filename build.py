@@ -16,7 +16,9 @@ LINKEDIN = 'https://www.linkedin.com/company/sylscleaning'
 PLACE_ID = 'ChIJuaOfLJBfBIgRh1MwdoSoQuU'
 GMAPS = f'https://www.google.com/maps/place/?q=place_id:{PLACE_ID}'
 REVIEW_URL = f'https://search.google.com/local/writereview?placeid={PLACE_ID}'
-RATING, REVIEWS = '4.9', '41'
+YELP = 'https://www.yelp.com/biz/syls-carpet-and-upholstery-cleaning-west-bend-2'
+NORTH_WAUKESHA = ['Menomonee Falls', 'Brookfield', 'Elm Grove', 'Pewaukee', 'Oconomowoc', 'Sussex', 'Hartland', 'Lannon', 'Merton', 'Lisbon']
+RATING, REVIEWS = '4.9', '43'
 HOURS = 'Mon&ndash;Fri 8 AM&ndash;5 PM'
 HOURS_NOTE = 'After 5 PM &amp; weekends by appointment'
 # About page photo: swap for the owner & crew photo when it's ready
@@ -79,8 +81,10 @@ SCHEMA = {
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"}],
     "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJuaOfLJBfBIgRh1MwdoSoQuU",
     "geo": {"@type": "GeoCoordinates", "latitude": 43.3772465, "longitude": -88.1616791},
-    "sameAs": ["https://www.facebook.com/sylscleaning/", "https://www.linkedin.com/company/sylscleaning"],
-    "areaServed": [{"@type": "AdministrativeArea", "name": c + ", WI"} for c in COUNTIES],
+    "sameAs": ["https://www.facebook.com/sylscleaning/", "https://www.linkedin.com/company/sylscleaning", YELP, GMAPS],
+    "priceRange": "$$",
+    "areaServed": [{"@type": "AdministrativeArea", "name": c + ", WI"} for c in COUNTIES if c != 'Waukesha County'] +
+                  [{"@type": "City", "name": t + ", WI"} for t in NORTH_WAUKESHA],
     "hasOfferCatalog": {
         "@type": "OfferCatalog", "name": "Cleaning services",
         "itemListElement": [
@@ -592,7 +596,7 @@ open(os.path.join(A, 'favicon.svg'), 'w').write(
     f'<svg x="6" y="12" width="52" height="40" viewBox="{VB}"><path fill="#FFFFFF" fill-rule="evenodd" d="{P}"/></svg></svg>')
 pages = ['/', '/carpet-upholstery/', '/tile-grout/', '/floor-care/', '/area-rugs/', '/commercial/', '/about/', '/contact/'] + [h for h, _ in AREA_LINKS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-     ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in pages) + '</urlset>\n'
+     ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{__import__("datetime").date.today().isoformat()}</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 # Digital business card: hidden page for texting customers (not linked, not in sitemap, noindex)
@@ -610,7 +614,7 @@ llms = f"""# Syl's Cleaning (Syl's Carpet & Upholstery Cleaning)
 - Phone: {PHONE}
 - Email: {EMAIL}
 - Website: {SITE}/
-- Service area: {', '.join(n for _, n, _, _ in AREAS)}, Wisconsin
+- Service area: {AREA}, Wisconsin (not New Berlin, Waukesha city, Muskego, Mukwonago or other southern Waukesha County towns)
 - Towns served include: {', '.join(t for _, _, ts, _ in AREAS for t in ts)}
 
 ## Services
@@ -622,6 +626,8 @@ llms = f"""# Syl's Cleaning (Syl's Carpet & Upholstery Cleaning)
 
 ## Reviews
 - Rated {RATING} stars from {REVIEWS} Google reviews: [about us and customer reviews]({SITE}/about/)
+- Google Business Profile: {GMAPS}
+- Yelp: {YELP}
 - Facebook: {FACEBOOK}
 - LinkedIn: {LINKEDIN}
 
