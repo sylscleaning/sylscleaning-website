@@ -22,8 +22,8 @@ RATING, REVIEWS = '4.9', '43'
 HOURS = 'Mon&ndash;Fri 8 AM&ndash;5 PM'
 HOURS_NOTE = 'After 5 PM &amp; weekends by appointment'
 # About page photo: swap for the owner & crew photo when it's ready
-ABOUT_IMG = 'syls-carpet.jpg'
-ABOUT_ALT = 'Syl&rsquo;s technician deep-cleaning a living room carpet'
+ABOUT_IMG = 'syls-van-side.jpg'
+ABOUT_ALT = 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning van at the West Bend shop, established 1977'
 AREA = 'Washington, Ozaukee and Dodge Counties and northern Waukesha County'
 COUNTIES = ['Washington County', 'Ozaukee County', 'Waukesha County', 'Dodge County']
 AREA_LINKS = [('/service-areas/' + c.lower().replace(' ', '-') + '/', c) for c in COUNTIES]
@@ -545,9 +545,8 @@ about = head(
 <p class="eyebrow">About Syl&rsquo;s</p>
 <h1>Locally owned. Locally trusted.</h1>
 <p class="lead">Syl&rsquo;s has been cleaning carpet, furniture and floors for families and businesses in southeastern Wisconsin since 1977. Today Syl&rsquo;s is owned by Ben Seaman and run from our shop in West Bend, with a crew that takes pride in doing the job right.</p>
-{btns()}
 </div>
-<div class="photo">{pic(ABOUT_IMG, ABOUT_ALT)}<div class="seal">{B.badge(150)}</div></div>
+<div class="photo photo-43">{pic(ABOUT_IMG, ABOUT_ALT)}<div class="seal">{B.badge(150)}</div></div>
 </div></section>
 <section class="wrap s"><div class="grid">{values_html}</div></section>
 <section class="wrap s" id="history"><h2>Rooted in Wisconsin since 1977</h2><p class="sub">We still have Syl&rsquo;s original hand-painted sign at the shop, with the same 338-0783 number customers call today. You&rsquo;ll find us at 3750 S River Rd, Unit 6, in West Bend.</p>{gallery(ABOUT_PHOTOS, 'gallery two')}</section>

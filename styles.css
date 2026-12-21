@@ -201,3 +201,4 @@ a.ccard:hover{box-shadow:0 8px 24px rgba(29,53,112,.12)}
 .gallery figcaption strong{display:block;color:var(--d);font-weight:700;margin-bottom:2px}
 .pc-photo{margin:22px 0 0;max-width:440px}
 .pc-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
+.photo.photo-43 img{height:auto;aspect-ratio:4/3}
