@@ -440,15 +440,14 @@ for slug, name, towns, intro in AREAS:
 
 # ---------------- COMMERCIAL ----------------
 BUILDINGS = [
-    ('Offices', 'Carpeted work areas, conference rooms, lobbies and office chairs.'),
-    ('Apartment communities', 'Hallways, common areas, and units between tenants.'),
-    ('Churches', 'Sanctuaries, fellowship halls, classrooms and entryways.'),
-    ('Retail shops &amp; showrooms', 'High-traffic floors that need to look sharp for customers.'),
-    ('Medical &amp; dental offices', 'Waiting rooms, hallways and upholstered seating.'),
-    ('Schools &amp; daycares', 'Classrooms, hallways and gyms, scheduled around your calendar.'),
-    ('Salons &amp; spas', 'Tile, grout and hard floors in wet and busy areas.'),
-    ('Rental &amp; move-out turnovers', 'Carpet and floors ready for the next tenant or buyer.'),
-    ('New builds &amp; remodels', 'New homes, additions and remodeled spaces cleaned after the contractors finish.'),
+    ('commercial', 'Offices', 'Work areas, conference rooms, lobbies and upholstered office chairs, cleaned after hours.'),
+    ('carpet', 'Apartment communities', 'Units between tenants and move-outs, plus hallway and common-area carpet.'),
+    ('commercial', 'Churches', 'Sanctuaries, fellowship halls and classrooms, cleaned between services and events.'),
+    ('floor', 'Lobbies &amp; hallways', 'Vinyl and VCT floors stripped and waxed back to a shine, one-time or recurring.'),
+    ('rugs', 'Retail shops &amp; showrooms', 'High-traffic floors and entry rugs that keep the first thing customers see looking sharp.'),
+    ('commercial', 'Medical &amp; dental offices', 'Waiting rooms, hallways and upholstered seating.'),
+    ('commercial', 'Schools &amp; daycares', 'Classrooms, hallways and gyms, scheduled around your calendar.'),
+    ('tile', 'Restrooms, kitchens &amp; spas', 'Grout lines in busy restrooms, break rooms, kitchens and salons brought back to bright.'),
 ]
 COMM_ITEMS = ['Post-construction carpet &amp; floor cleaning', 'Commercial carpet &amp; walk-off areas', 'Hallway &amp; common-area carpet', 'Lobby furniture &amp; office chairs',
               'Restroom &amp; kitchen tile and grout', 'Floor strip &amp; wax (VCT &amp; vinyl)', 'Area rugs &amp; entry rugs']
@@ -476,6 +475,9 @@ COMM_PROJECTS = [
     ('tile', 'Restroom &amp; kitchen tile', 'Grout lines in high-traffic restrooms, break rooms and kitchens brought back to bright.'),
     ('rugs', 'Lobby &amp; entry rugs', 'Entry and lobby rugs cleaned to keep the first thing visitors see looking sharp.'),
 ]
+PC_PHOTO = ('<figure class="pc-photo"><picture><source type="image/webp" srcset="/assets/syls-post-construction-800.webp 800w, /assets/syls-post-construction-1400.webp 1199w" '
+            'sizes="(max-width: 860px) 92vw, 1150px"><img src="/assets/syls-post-construction.jpg" alt="New carpet in a home under construction with drywall dust footprints, ladder and paint buckets, ready for post-construction carpet cleaning" '
+            'width="1199" height="903" loading="lazy" decoding="async"></picture></figure>')
 COMM_PHOTOS = [
     ('syls-office-carpet.jpg', 'Syl&rsquo;s technician cleaning office carpet with hot water extraction at Industrial Balancing Services in Menomonee Falls', '<strong>Industrial Balancing Services, Menomonee Falls</strong>Hot water extraction in an open office', 1050, 1400),
     ('syls-office-hallway.jpg', 'Syl&rsquo;s technician cleaning office hallway carpet at American Companies in West Bend', '<strong>American Companies, West Bend</strong>Office hallway carpet, worked around the equipment', 1050, 1400),
@@ -483,7 +485,7 @@ COMM_PHOTOS = [
     ('syls-apartment-lobby.jpg', 'Syl&rsquo;s technician cleaning apartment lobby carpet at Greenlink Apartments in Brown Deer', '<strong>Greenlink Apartments, Brown Deer</strong>Apartment lobby and hallway carpet', 1050, 1400),
 ]
 comm_proj_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON[k])}</span><h3>{t}</h3><p>{d}</p></div>' for k, t, d in COMM_PROJECTS)
-bld_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON["commercial"])}</span><h3>{t}</h3><p>{d}</p></div>' for t, d in BUILDINGS)
+bld_html = ''.join(f'<div class="card"><span class="ic">{svg(ICON[k])}</span><h3>{t}</h3><p>{d}</p></div>' for k, t, d in BUILDINGS)
 why_html = ''.join(f'<div class="step"><span class="step-n">{CHECK.replace("#2A4C9E", "#fff")}</span><h3>{t}</h3><p>{d}</p></div>' for t, d in WHY)
 comm_checks = ''.join(f'<li class="check">{CHECK}<span>{i}</span></li>' for i in COMM_ITEMS)
 comm_faq_html = ''.join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in comm_faq)
@@ -506,11 +508,10 @@ commercial = head(
 <div><p class="eyebrow-d">New homes &middot; Remodels &middot; Contractor work</p><h2>Post-construction cleaning</h2>
 <p class="sub">Construction leaves more behind than you can see. Drywall dust, sawdust and grit settle deep into new carpet and grout lines, and work boots track it across every floor. Before anyone moves in, or before the final walkthrough, we deep-clean the carpet and floors so the space looks as new as it is.</p></div>
 <ul class="checks one-col">{''.join(f'<li class="check">{CHECK}<span>{i}</span></li>' for i in ['New homes before move-in', 'Remodels, additions &amp; basement finishes', 'Offices &amp; storefronts after a build-out', 'Apartment units after renovation', 'Drywall dust, sawdust &amp; footprints removed', 'Carpet, tile &amp; grout and hard floors'])}</ul>
-</div><p class="sub" style="margin-top:22px"><strong>Builders, contractors &amp; property managers:</strong> we&rsquo;re glad to be your go-to for final carpet and floor cleaning. Call <a href="{TEL}">{PHONE}</a> to set up your next project.</p></section>
+</div>{PC_PHOTO}<p class="sub" style="margin-top:22px"><strong>Builders, contractors &amp; property managers:</strong> we&rsquo;re glad to be your go-to for final carpet and floor cleaning. Call <a href="{TEL}">{PHONE}</a> to set up your next project.</p></section>
 
-<section class="wrap s"><h2>Buildings we clean</h2><p class="sub">From a single office to a full apartment community.</p><div class="grid">{bld_html}</div></section>
+<section class="wrap s"><h2>Buildings we clean</h2><p class="sub">From a single office to a full apartment community, and the jobs businesses call us for most.</p><div class="grid">{bld_html}</div></section>
 <section class="wrap s"><h2>Why businesses choose Syl&rsquo;s</h2><div class="grid">{why_html}</div></section>
-<section class="wrap s"><h2>Commercial projects we do</h2><p class="sub">The jobs businesses call us for most.</p><div class="grid">{comm_proj_html}</div></section>
 <section class="wrap s"><div class="reviews one">{review_cards([REVIEW_LIST[4]])}</div></section>
 <section class="wrap s"><h2>Common questions</h2><div class="faqs">{comm_faq_html}</div></section>
 {cta('Need a cleaner building?', 'Tell us about your space and we&rsquo;ll put together a free quote.')}
@@ -549,7 +550,7 @@ about = head(
 <div class="photo">{pic(ABOUT_IMG, ABOUT_ALT)}<div class="seal">{B.badge(150)}</div></div>
 </div></section>
 <section class="wrap s"><div class="grid">{values_html}</div></section>
-<section class="wrap s" id="history"><h2>Rooted in West Bend since 1977</h2><p class="sub">We still have Syl&rsquo;s original hand-painted sign at the shop, with the same 338-0783 number customers call today. You&rsquo;ll find us at 3750 S River Rd, Unit 6, in West Bend.</p>{gallery(ABOUT_PHOTOS, 'gallery two')}</section>
+<section class="wrap s" id="history"><h2>Rooted in Wisconsin since 1977</h2><p class="sub">We still have Syl&rsquo;s original hand-painted sign at the shop, with the same 338-0783 number customers call today. You&rsquo;ll find us at 3750 S River Rd, Unit 6, in West Bend.</p>{gallery(ABOUT_PHOTOS, 'gallery two')}</section>
 <section class="wrap s" id="reviews"><h2>What our customers say</h2><p class="sub"><span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {RATING} stars from {REVIEWS} Google reviews</p><div class="reviews">{review_cards(REVIEW_LIST)}</div><p class="more-link"><a href="{GMAPS}" target="_blank" rel="noopener">Read all {REVIEWS} reviews on Google &rarr;</a> &nbsp;&middot;&nbsp; <a href="{REVIEW_URL}" target="_blank" rel="noopener">Leave a review &rarr;</a></p></section>
 <section class="wrap s"><h2>Projects we do</h2><p class="sub">The jobs our customers call us for most.</p><div class="grid">{proj_html}</div></section>
 {cta('Ready for a cleaner space?', 'Send us a quick request and we&rsquo;ll reach out to schedule.')}
