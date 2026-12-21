@@ -542,8 +542,11 @@ VALUES = [('Locally owned', 'Owned and run from our shop at 3750 S River Rd in W
           ('Reliability in professional cleaning', 'We show up on time, treat your home or building with care, and stand behind the work.')]
 ABOUT_LEAD = ('For nearly 50 years, Syl&rsquo;s has kept carpet, furniture and floors clean for families and businesses across southeastern Wisconsin. '
               'We&rsquo;re locally owned, and our crew shows up on time, treats every home and building with care, and stands behind the work.')
-ABOUT_SHOP_TXT = ('Our crew heads out from our shop at 3750 S River Rd, Unit 6, in West Bend, to homes and businesses across '
-                  f'{AREA}.')
+ABOUT_SHOP_TXT = ('Our crew heads out every day from our shop at 3750 S River Rd, Unit 6, in West Bend. '
+                  'Stop by, or call ahead and we&rsquo;ll be happy to help.')
+ABOUT_AREAS = ''.join(
+    f'<a class="card" href="/service-areas/{sl}/"><h3>{n.replace("the ", "")}</h3><p>{", ".join(ts)}</p><span class="more">Learn more &rarr;</span></a>'
+    for sl, n, ts, _ in AREAS)
 def _cpic(name, alt, w, h, eager=False):
     base = name.rsplit('.', 1)[0]
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -573,6 +576,7 @@ about = head(
 {ABOUT_COLLAGE}
 </div></section>
 <section class="wrap s" id="shop"><div class="shop-split">{ABOUT_SHOP}<div><h2>Our shop in West Bend</h2><p class="sub">{ABOUT_SHOP_TXT}</p><p class="more-link" style="text-align:left"><a href="{GMAPS}" target="_blank" rel="noopener">Get directions &rarr;</a></p></div></div></section>
+<section class="wrap s" id="service-areas"><h2>Where we clean</h2><p class="sub">Homes, businesses and apartment communities across {AREA}.</p><div class="grid area-grid">{ABOUT_AREAS}</div></section>
 <section class="wrap s" id="reviews"><h2>What our customers say</h2><p class="sub"><span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {RATING} stars from {REVIEWS} Google reviews</p><div class="reviews">{review_cards(REVIEW_LIST)}</div><p class="more-link"><a href="{GMAPS}" target="_blank" rel="noopener">Read all {REVIEWS} reviews on Google &rarr;</a> &nbsp;&middot;&nbsp; <a href="{REVIEW_URL}" target="_blank" rel="noopener">Leave a review &rarr;</a></p></section>
 <section class="wrap s"><h2>Projects we do</h2><p class="sub">The jobs our customers call us for most.</p><div class="grid">{proj_html}</div></section>
 {cta('Ready for a cleaner space?', 'Send us a quick request and we&rsquo;ll reach out to schedule.')}
