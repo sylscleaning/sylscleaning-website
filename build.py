@@ -543,7 +543,8 @@ VALUES = [('Locally owned', 'Owned and run from our shop at 3750 S River Rd in W
 ABOUT_LEAD = ('For nearly 50 years, Syl&rsquo;s has kept carpet, furniture and floors clean for families and businesses across southeastern Wisconsin. '
               'We&rsquo;re locally owned, and our crew shows up on time, treats every home and building with care, and stands behind the work.')
 ABOUT_SHOP_TXT = ('Our crew heads out every day from our shop at 3750 S River Rd, Unit 6, in West Bend. '
-                  'Stop by, or call ahead and we&rsquo;ll be happy to help.')
+                  'You can also drop off area rugs at the shop for cleaning. Just call ahead at '
+                  f'<a href="{TEL}">{PHONE}</a> so we&rsquo;re there to meet you.')
 ABOUT_AREAS = ''.join(
     f'<a class="card" href="/service-areas/{sl}/"><h3>{n.replace("the ", "")}</h3><p>{", ".join(ts)}</p><span class="more">Learn more &rarr;</span></a>'
     for sl, n, ts, _ in AREAS)
