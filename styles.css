@@ -199,6 +199,5 @@ a.ccard:hover{box-shadow:0 8px 24px rgba(29,53,112,.12)}
 @media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery.two{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.gallery.two{grid-template-columns:1fr}.gallery.two img{height:280px}}
 .gallery figcaption strong{display:block;color:var(--d);font-weight:700;margin-bottom:2px}
-.pc-photo{margin:28px 0 0}
-.pc-photo img{width:100%;height:380px;object-fit:cover;border-radius:22px;display:block}
-@media (max-width:600px){.pc-photo img{height:240px}}
+.pc-photo{margin:22px 0 0;max-width:440px}
+.pc-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}

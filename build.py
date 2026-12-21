@@ -476,7 +476,7 @@ COMM_PROJECTS = [
     ('rugs', 'Lobby &amp; entry rugs', 'Entry and lobby rugs cleaned to keep the first thing visitors see looking sharp.'),
 ]
 PC_PHOTO = ('<figure class="pc-photo"><picture><source type="image/webp" srcset="/assets/syls-post-construction-800.webp 800w, /assets/syls-post-construction-1400.webp 1199w" '
-            'sizes="(max-width: 860px) 92vw, 1150px"><img src="/assets/syls-post-construction.jpg" alt="New carpet in a home under construction with drywall dust footprints, ladder and paint buckets, ready for post-construction carpet cleaning" '
+            'sizes="(max-width: 600px) 92vw, 440px"><img src="/assets/syls-post-construction.jpg" alt="New carpet in a home under construction with drywall dust footprints, ladder and paint buckets, ready for post-construction carpet cleaning" '
             'width="1199" height="903" loading="lazy" decoding="async"></picture></figure>')
 COMM_PHOTOS = [
     ('syls-office-carpet.jpg', 'Syl&rsquo;s technician cleaning office carpet with hot water extraction at Industrial Balancing Services in Menomonee Falls', '<strong>Industrial Balancing Services, Menomonee Falls</strong>Hot water extraction in an open office', 1050, 1400),
@@ -506,9 +506,9 @@ commercial = head(
 <section class="wrap s" id="our-work"><h2>Recent commercial work</h2><p class="sub">Real jobs by our crew, not stock photos.</p>{gallery(COMM_PHOTOS)}</section>
 <section class="wrap s" id="post-construction"><div class="split">
 <div><p class="eyebrow-d">New homes &middot; Remodels &middot; Contractor work</p><h2>Post-construction cleaning</h2>
-<p class="sub">Construction leaves more behind than you can see. Drywall dust, sawdust and grit settle deep into new carpet and grout lines, and work boots track it across every floor. Before anyone moves in, or before the final walkthrough, we deep-clean the carpet and floors so the space looks as new as it is.</p></div>
+<p class="sub">Construction leaves more behind than you can see. Drywall dust, sawdust and grit settle deep into new carpet and grout lines, and work boots track it across every floor. Before anyone moves in, or before the final walkthrough, we deep-clean the carpet and floors so the space looks as new as it is.</p>{PC_PHOTO}</div>
 <ul class="checks one-col">{''.join(f'<li class="check">{CHECK}<span>{i}</span></li>' for i in ['New homes before move-in', 'Remodels, additions &amp; basement finishes', 'Offices &amp; storefronts after a build-out', 'Apartment units after renovation', 'Drywall dust, sawdust &amp; footprints removed', 'Carpet, tile &amp; grout and hard floors'])}</ul>
-</div>{PC_PHOTO}<p class="sub" style="margin-top:22px"><strong>Builders, contractors &amp; property managers:</strong> we&rsquo;re glad to be your go-to for final carpet and floor cleaning. Call <a href="{TEL}">{PHONE}</a> to set up your next project.</p></section>
+</div><p class="sub" style="margin-top:22px"><strong>Builders, contractors &amp; property managers:</strong> we&rsquo;re glad to be your go-to for final carpet and floor cleaning. Call <a href="{TEL}">{PHONE}</a> to set up your next project.</p></section>
 
 <section class="wrap s"><h2>Buildings we clean</h2><p class="sub">From a single office to a full apartment community, and the jobs businesses call us for most.</p><div class="grid">{bld_html}</div></section>
 <section class="wrap s"><h2>Why businesses choose Syl&rsquo;s</h2><div class="grid">{why_html}</div></section>
