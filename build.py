@@ -40,7 +40,7 @@ def wordmark(h, color='#2A4C9E'):
 NAV = [
     ('carpet', 'Carpet &amp; Upholstery', '/carpet-upholstery/'),
     ('tile', 'Tile &amp; Grout', '/tile-grout/'),
-    ('floor', 'Floor Care', '/floor-care/'),
+    ('floor', 'VCT &amp; Vinyl Floors', '/floor-care/'),
     ('rugs', 'Area Rugs', '/area-rugs/'),
     ('commercial', 'Commercial', '/commercial/'),
 ]
@@ -77,7 +77,7 @@ SCHEMA = {
     "email": EMAIL,
     "foundingDate": "1977",
     "slogan": "Reliability in Professional Cleaning",
-    "description": "Locally owned and operated carpet, upholstery, tile & grout, floor care (strip and wax) and area rug cleaning since 1977.",
+    "description": "Locally owned and operated carpet, upholstery, tile & grout, VCT and vinyl floor stripping and waxing, and area rug cleaning since 1977.",
     "address": {"@type": "PostalAddress", "streetAddress": "3750 S River Rd", "addressLocality": "West Bend", "addressRegion": "WI", "postalCode": "53095", "addressCountry": "US"},
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"}],
     "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJuaOfLJBfBIgRh1MwdoSoQuU",
@@ -235,7 +235,7 @@ def review_cards(items):
 cards = [
     ('carpet', 'Carpet &amp; Upholstery', 'Deep-cleaned carpet, sofas, chairs and mattresses.', '/carpet-upholstery/'),
     ('tile', 'Tile &amp; Grout', 'Grime lifted from tile and grout lines, back to bright.', '/tile-grout/'),
-    ('floor', 'Floor Care', 'Strip &amp; wax that brings hard floors back to a shine.', '/floor-care/'),
+    ('floor', 'VCT &amp; Vinyl Floors', 'Strip &amp; wax that brings VCT and vinyl floors back to a shine.', '/floor-care/'),
     ('rugs', 'Area Rugs', 'Gentle, thorough cleaning for the rugs you love.', '/area-rugs/'),
     ('commercial', 'Commercial Cleaning', 'Offices, apartment communities, churches and more.', '/commercial/'),
 ]
@@ -342,8 +342,8 @@ service('/tile-grout/', 'tile',
     noun='tile and grout cleaning')
 
 service('/floor-care/', 'floor',
-    "Floor Stripping & Waxing in Wisconsin | Syl's Cleaning",
-    'Floor Care: Strip &amp; Wax',
+    "VCT & Vinyl Floor Stripping & Waxing in Wisconsin | Syl's Cleaning",
+    'VCT &amp; Vinyl Floor Strip &amp; Wax',
     "Floor stripping & waxing for vinyl and VCT floors in southeastern Wisconsin. Apartment hallways, lobbies and offices. One-time or recurring.",
     'We strip away dull, worn finish and lay down fresh wax, so hard floors shine and stay protected longer.',
     'syls-floor.jpg', 'Freshly stripped and waxed hallway floor with a floor machine',
@@ -390,7 +390,7 @@ AREAS = [
 AREA_IN = {'north-shore': 'on the North Shore'}
 SVC_LINKS = [('Carpet &amp; Upholstery Cleaning', '/carpet-upholstery/', 'Carpet, sofas, sectionals, chairs and mattresses.'),
              ('Tile &amp; Grout Cleaning', '/tile-grout/', 'Kitchens, bathrooms, showers and entryways.'),
-             ('Floor Care (Strip &amp; Wax)', '/floor-care/', 'Vinyl and VCT floors, hallways, lobbies and offices.'),
+             ('VCT &amp; Vinyl Floor Strip &amp; Wax', '/floor-care/', 'Hallways, lobbies, offices and other VCT and vinyl floors.'),
              ('Area Rug Cleaning', '/area-rugs/', 'Everyday area rugs and oriental rugs.'),
              ('Commercial Cleaning', '/commercial/', 'Offices, apartment communities, churches and businesses.')]
 
@@ -671,7 +671,7 @@ llms = f"""# Syl's Cleaning (Syl's Carpet & Upholstery Cleaning)
 ## Services
 - [Carpet & Upholstery Cleaning]({SITE}/carpet-upholstery/): wall-to-wall carpet, spot and stain treatment, sofas, sectionals, chairs, mattresses, vehicle seats, carpet repair
 - [Tile & Grout Cleaning]({SITE}/tile-grout/): ceramic and porcelain tile, grout lines, kitchens, bathrooms, showers, entryways, commercial tile
-- [Floor Care (Strip & Wax)]({SITE}/floor-care/): stripping and waxing vinyl, VCT and other hard floors; apartment hallways, lobbies, offices; one-time or recurring
+- [VCT & Vinyl Floor Strip & Wax]({SITE}/floor-care/): stripping and waxing vinyl, VCT and other hard floors; apartment hallways, lobbies, offices; one-time or recurring
 - [Area Rug Cleaning]({SITE}/area-rugs/): everyday area rugs and oriental rugs
 - [Commercial Cleaning]({SITE}/commercial/): offices, apartment communities, churches, retail, medical and dental offices, schools, salons and rental turnovers; post-construction carpet and floor cleaning for new homes, remodels and contractor work; after 5 PM and weekends by appointment; one-time or recurring
 
