@@ -680,6 +680,17 @@ shutil.copy(os.path.join(ROOT, 'src/syls-cleaning.vcf'), DIST)
 # Netlify handles www -> sylscleaning.com (primary domain) automatically
 # Display path used in Google Ads text ads -> send anyone who types it to the quote page
 open(os.path.join(DIST, '_redirects'), 'w').write('/carpet-cleaning/free-quote  /contact/  301\n/carpet-cleaning/free-quote/  /contact/  301\n/carpet-cleaning  /carpet-upholstery/  301\n/carpet-cleaning/  /carpet-upholstery/  301\n')
+# Response headers live here only (not in netlify.toml): business card stays out of search results, contact file downloads
+open(os.path.join(DIST, '_headers'), 'w').write("""/syls-cleaning.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="Syls-Cleaning.vcf"
+
+/card/*
+  X-Robots-Tag: noindex, nofollow
+
+/card
+  X-Robots-Tag: noindex, nofollow
+""")
 # llms.txt: plain-language summary for AI assistants
 LLMS_AREA_NOTE = {'waukesha-county': 'northern Waukesha County only: ', 'north-shore': "Milwaukee's North Shore: "}
 llms = f"""# Syl's Cleaning (Syl's Carpet & Upholstery Cleaning)
