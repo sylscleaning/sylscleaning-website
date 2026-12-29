@@ -1,4 +1,7 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
+  command = "python3 build.py"
   publish = "dist"
 
 # Contact file behind the digital business card's "Save to my contacts" button

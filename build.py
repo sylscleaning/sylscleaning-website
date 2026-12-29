@@ -9,7 +9,9 @@ SITE = 'https://sylscleaning.com'
 PHONE = '262-338-0783'
 TEL = 'tel:+12623380783'
 GADS_ID = 'AW-18568144859'                      # Google Ads tag
-GADS_CONV = 'AW-18568144859/62vlCKq1vLYdENvP_ZVF'  # "Contact" conversion action
+GADS_CONV = 'AW-18568144859/62vlCKq1vLYdENvP_ZVF'  # "Contact" conversion action: the Jobber quote form was actually sent
+GADS_CONV_TEL = 'AW-18568144859/81PJCN6O4tcdENvP_ZVF'   # "Website phone tap" conversion action
+GADS_CONV_EMAIL = 'AW-18568144859/ZOjhCOGO4tcdENvP_ZVF'  # "Website email click" conversion action
 EMAIL = 'info@sylscleaning.com'
 FACEBOOK = 'https://www.facebook.com/sylscleaning/'
 LINKEDIN = 'https://www.linkedin.com/company/sylscleaning'
@@ -24,7 +26,8 @@ HOURS = 'Mon&ndash;Fri 8 AM&ndash;5 PM'
 HOURS_NOTE = 'After 5 PM &amp; weekends by appointment'
 # About page photo: swap for the owner & crew photo when it's ready
 ABOUT_IMG = 'syls-van-side.jpg'
-ABOUT_ALT = 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning van at the West Bend shop, established 1977'
+ABOUT_ALT = 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning service van at the West Bend shop'
+LASTMOD = '2026-12-21'  # sitemap.xml <lastmod>: set to today's date when page content changes
 AREA = "Washington, Ozaukee and Dodge Counties, northern Waukesha County and Milwaukee's North Shore"
 COUNTIES = ['Washington County', 'Ozaukee County', 'Waukesha County', 'Dodge County']
 AREA_LINKS = [('/service-areas/' + c.lower().replace(' ', '-') + '/', c) for c in COUNTIES] + [('/service-areas/north-shore/', 'North Shore')]
@@ -81,7 +84,6 @@ SCHEMA = {
     "address": {"@type": "PostalAddress", "streetAddress": "3750 S River Rd", "addressLocality": "West Bend", "addressRegion": "WI", "postalCode": "53095", "addressCountry": "US"},
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"}],
     "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJuaOfLJBfBIgRh1MwdoSoQuU",
-    "geo": {"@type": "GeoCoordinates", "latitude": 43.3772465, "longitude": -88.1616791},
     "sameAs": ["https://www.facebook.com/sylscleaning/", "https://www.linkedin.com/company/sylscleaning", YELP, GMAPS],
     "priceRange": "$$",
     "areaServed": [{"@type": "AdministrativeArea", "name": c + ", WI"} for c in COUNTIES if c != 'Waukesha County'] +
@@ -93,11 +95,17 @@ SCHEMA = {
             ["Carpet cleaning", "Commercial carpet cleaning", "Post-construction carpet and floor cleaning", "Upholstery cleaning", "Mattress cleaning", "Pet stain and odor removal", "Water damage carpet cleaning", "Tile and grout cleaning", "Floor stripping and waxing", "Area rug cleaning", "Oriental rug cleaning"]
         ]
     },
+    "geo": {"@type": "GeoCoordinates", "latitude": 43.3772465, "longitude": -88.1616791},
 }
+# The published 404 page carries a shorter version: no geo and fewer services
+NOT_ON_404 = ("Mattress cleaning", "Pet stain and odor removal", "Water damage carpet cleaning", "Oriental rug cleaning")
+SCHEMA_404 = {k: v for k, v in SCHEMA.items() if k != "geo"}
+SCHEMA_404["hasOfferCatalog"] = {**SCHEMA["hasOfferCatalog"], "itemListElement": [
+    o for o in SCHEMA["hasOfferCatalog"]["itemListElement"] if o["itemOffered"]["name"] not in NOT_ON_404]}
 
-def head(title, desc, path, img='syls-carpet.jpg', extra_schema=None):
+def head(title, desc, path, img='syls-carpet.jpg', extra_schema=None, business=SCHEMA):
     url = SITE + path
-    schemas = [SCHEMA] + ([extra_schema] if extra_schema else [])
+    schemas = [business] + ([extra_schema] if extra_schema else [])
     ld = '\n'.join(f'<script type="application/ld+json">{json.dumps(s, separators=(",", ":"))}</script>' for s in schemas)
     return f"""<!doctype html>
 <html lang="en">
@@ -124,10 +132,13 @@ def head(title, desc, path, img='syls-carpet.jpg', extra_schema=None):
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
 gtag('js',new Date());gtag('config','{GADS_ID}');
-(function(){{var sent={{}};function conv(kind){{if(sent[kind])return;sent[kind]=1;gtag('event','conversion',{{send_to:'{GADS_CONV}',event_label:kind}});}}
+(function(){{var sent={{}};function conv(kind,to){{if(sent[kind])return;sent[kind]=1;gtag('event','conversion',{{send_to:to,event_label:kind}});}}
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
-if(h.indexOf('tel:')===0)conv('call');else if(h.indexOf('clienthub.getjobber.com')>-1)conv('quote_form');}},true);
-window.addEventListener('blur',function(){{setTimeout(function(){{var f=document.activeElement;if(f&&f.tagName==='IFRAME'&&f.closest('.jobber'))conv('quote_form');}},0);}});
+if(h.indexOf('tel:')===0)conv('phone_tap','{GADS_CONV_TEL}');else if(h.indexOf('mailto:')===0)conv('email_click','{GADS_CONV_EMAIL}');}},true);
+/* Jobber quote form (iframe): it posts "scrolltop" then its new height each time it changes page. The "request confirmed"
+   screen is under 560px tall at every width (tested Dec 29, 2026: 477-499px); every form page is taller (635px+). */
+var lastTop=0;window.addEventListener('message',function(e){{if(!/getjobber\\.com$/.test(e.origin))return;var d=String(e.data);
+if(d==='scrolltop'){{lastTop=Date.now();return;}}var px=/^(\\d+)px$/.exec(d);if(px&&lastTop&&Date.now()-lastTop<3000&&+px[1]<560)conv('quote_form','{GADS_CONV}');}});
 }})();
 </script>
 </head>
@@ -265,18 +276,16 @@ home = head(
 <section class="wrap s"><h2>What we clean</h2><p class="sub">One call covers every surface in your home or building.</p><div class="grid">{cards_html}</div></section>
 <section class="wrap s"><h2>What our customers say</h2><p class="sub">Rated {RATING} stars from {REVIEWS} Google reviews.</p><div class="reviews">{review_cards(REVIEW_LIST[:3])}</div><p class="more-link"><a href="/about/#reviews">Read more reviews &rarr;</a></p></section>
 <section class="wrap s"><h2>Getting a cleaning is easy</h2><div class="grid">{steps_html}</div></section>
-<section class="wrap s area area-van"><div class="area-text"><h2>Proudly serving southeastern Wisconsin</h2><p class="sub">Our crew comes to you, at homes, businesses and apartment communities throughout:</p><ul class="area-list">{area_html}</ul></div><img class="area-van-img" src="/assets/syls-van.webp" srcset="/assets/syls-van-700.webp 700w, /assets/syls-van.webp 1400w" sizes="(max-width: 860px) 92vw, 600px" width="1400" height="499" loading="lazy" decoding="async" alt="Syl's Cleaning service van, carpet and upholstery cleaning in Washington, Ozaukee, Waukesha and Dodge Counties"></section>
+<section class="wrap s area area-van"><div class="area-text"><h2>Proudly serving southeastern Wisconsin</h2><p class="sub">Our crew comes to you, at homes, businesses and apartment communities throughout:</p><ul class="area-list">{area_html}</ul></div><img class="area-van-img" src="/assets/syls-van.webp" srcset="/assets/syls-van-700.webp 700w, /assets/syls-van.webp 1400w" sizes="(max-width: 860px) 92vw, 600px" width="1400" height="499" loading="lazy" decoding="async" alt="Syl's Cleaning service van, carpet and upholstery cleaning in {AREA}"></section>
 {cta('Ready for a cleaner space?', 'Send us a quick request and we&rsquo;ll reach out to schedule.')}
 """ + footer()
 write('/', home)
 
 # ---------------- SERVICE PAGES ----------------
 SERVICE_TOWNS = 'West Bend, Hartford, Germantown, Jackson, Cedarburg, Grafton, Mequon, Port Washington, Brookfield, Menomonee Falls, Pewaukee, Oconomowoc, Beaver Dam and Mayville'
-COUNTY_LINKS = [('/service-areas/washington-county/', 'Washington County'), ('/service-areas/ozaukee-county/', 'Ozaukee County'),
-                ('/service-areas/waukesha-county/', 'Waukesha County'), ('/service-areas/dodge-county/', 'Dodge County')]
 
 def where_section(noun):
-    chips = ''.join(f'<li><a href="{h}">{n}</a></li>' for h, n in COUNTY_LINKS)
+    chips = ''.join(f'<li><a href="{h}">{n}</a></li>' for h, n in AREA_LINKS)
     return (f'<section class="wrap s area"><div><h2>Where we clean</h2><p class="sub">We provide {noun} for homes and businesses across '
             f'southeastern Wisconsin, including {SERVICE_TOWNS} and the towns in between.</p></div><ul class="area-list">{chips}</ul></section>')
 
@@ -388,6 +397,8 @@ AREAS = [
      'From lakefront homes in Fox Point, River Hills and Whitefish Bay to offices and apartment communities in Glendale and Brown Deer, we bring careful, reliable cleaning to Milwaukee&rsquo;s North Shore.'),
 ]
 AREA_IN = {'north-shore': 'on the North Shore'}
+# Towns named in the meta description (default: the first three in the list)
+AREA_DESC_TOWNS = {'waukesha-county': ['Menomonee Falls', 'Brookfield', 'Pewaukee']}
 SVC_LINKS = [('Carpet &amp; Upholstery Cleaning', '/carpet-upholstery/', 'Carpet, sofas, sectionals, chairs and mattresses.'),
              ('Tile &amp; Grout Cleaning', '/tile-grout/', 'Kitchens, bathrooms, showers and entryways.'),
              ('VCT &amp; Vinyl Floor Strip &amp; Wax', '/floor-care/', 'Hallways, lobbies, offices and other VCT and vinyl floors.'),
@@ -407,6 +418,7 @@ for slug, name, towns, intro in AREAS:
     path = f'/service-areas/{slug}/'
     local_txt, local_rev = AREA_LOCAL[slug]
     local_rev_html = f'<div class="reviews one" style="margin-top:22px">{review_cards([REVIEW_LIST[local_rev]])}</div>' if local_rev is not None else ''
+    d1, d2, d3 = AREA_DESC_TOWNS.get(slug, towns[:3])
     town_list = ', '.join(towns[:-1]) + ' and ' + towns[-1]
     svc_html = ''.join(f'<a class="card" href="{h}"><h3>{t}</h3><p>{d}</p><span class="more">Learn more &rarr;</span></a>' for t, h, d in SVC_LINKS)
     towns_html = ''.join(f'<li>{t}</li>' for t in towns)
@@ -428,7 +440,7 @@ for slug, name, towns, intro in AREAS:
          "areaServed": [{"@type": "City", "name": t + ", WI"} for t in towns]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in faq]}]}
     html = head(f"Carpet Cleaning {inn}, WI | Syl's Cleaning",
-                f"Carpet, upholstery, tile & floor cleaning in {towns[0]}, {towns[1]}, {towns[2]} and all of {name}, WI. Locally owned since 1977. Free quotes.",
+                f"Carpet, upholstery, tile & floor cleaning in {d1}, {d2}, {d3} and all of {name}, WI. Locally owned since 1977. Free quotes.",
                 path, extra_schema=extra) + header('') + f"""
 <section class="wrap hero-wrap"><div class="hero">
 <div class="hero-txt">
@@ -473,7 +485,7 @@ comm_faq = [
 clean_txt = lambda s: re.sub('&amp;', '&', re.sub('&rsquo;', "'", s))
 comm_schema = {"@context": "https://schema.org", "@graph": [
     {"@type": "Service", "name": "Commercial carpet, upholstery, tile and floor cleaning", "serviceType": "Commercial cleaning",
-     "provider": {"@id": SITE + "/#business"}, "areaServed": [{"@type": "AdministrativeArea", "name": c + ", WI"} for c in COUNTIES]},
+     "provider": {"@id": SITE + "/#business"}, "areaServed": SCHEMA["areaServed"]},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": clean_txt(q), "acceptedAnswer": {"@type": "Answer", "text": clean_txt(a)}} for q, a in comm_faq]}]}
 COMM_PROJECTS = [
     ('commercial', 'Post-construction cleanup', 'New carpet and floors cleaned of construction dust and footprints before move-in or the final walkthrough.'),
@@ -621,7 +633,7 @@ quote = head(
 write('/contact/', quote)
 
 # ---------------- 404 ----------------
-nf = head("Page not found | Syl's Cleaning", "Sorry, that page doesn't exist.", '/404.html') + header('') + f"""
+nf = head("Page not found | Syl's Cleaning", "Sorry, that page doesn't exist.", '/404.html', business=SCHEMA_404) + header('') + f"""
 <section class="wrap s" style="text-align:center;padding-bottom:40px"><h1 style="font-size:44px">Page not found</h1><p class="sub">Sorry, we couldn&rsquo;t find that page.</p><div class="btns" style="justify-content:center"><a class="btn btn-b" href="/">Go to the home page</a></div></section>
 """ + footer()
 open(os.path.join(DIST, '404.html'), 'w').write(nf.replace('<link rel="canonical" href="https://sylscleaning.com/404.html">\n', '').replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
@@ -631,23 +643,34 @@ A = os.path.join(DIST, 'assets'); os.makedirs(A, exist_ok=True)
 shutil.copy(os.path.join(ROOT, 'styles.css'), A)
 # Self-hosted Plus Jakarta Sans (latin subset, variable 200-800) — avoids render-blocking Google Fonts
 shutil.copytree(os.path.join(ROOT, 'src/fonts'), os.path.join(A, 'fonts'), dirs_exist_ok=True)
-from PIL import Image
-for f in os.listdir(os.path.join(ROOT, 'src/photos')):
+# Images already in dist are never rewritten, so a rebuild leaves their bytes unchanged.
+# To replace a photo: put the new file in src/photos, delete its old outputs from dist/assets, then build.
+for f in sorted(os.listdir(os.path.join(ROOT, 'src/photos'))):
     src = os.path.join(ROOT, 'src/photos', f)
     if not f.endswith('.jpg'):
-        shutil.copy(src, A); continue
-    im = Image.open(src).convert('RGB')
-    im.save(os.path.join(A, f), 'JPEG', quality=78, optimize=True, progressive=True)
+        if not os.path.exists(os.path.join(A, f)):
+            shutil.copy(src, A)
+        continue
     base = f[:-4]
-    for w in (800, 1400):
+    jpg = os.path.join(A, f)
+    webps = [(w, os.path.join(A, f'{base}-{w}.webp')) for w in (800, 1400)]
+    if all(os.path.exists(o) for o in [jpg] + [o for _, o in webps]):
+        continue
+    from PIL import Image  # Pillow is only needed when there is a new photo to encode
+    im = Image.open(src).convert('RGB')
+    if not os.path.exists(jpg):
+        im.save(jpg, 'JPEG', quality=78, optimize=True, progressive=True)
+    for w, out in webps:
+        if os.path.exists(out):
+            continue
         r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        r.save(os.path.join(A, f'{base}-{w}.webp'), 'WEBP', quality=72, method=6)
+        r.save(out, 'WEBP', quality=72, method=6)
 open(os.path.join(A, 'favicon.svg'), 'w').write(
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2A4C9E"/>'
     f'<svg x="6" y="12" width="52" height="40" viewBox="{VB}"><path fill="#FFFFFF" fill-rule="evenodd" d="{P}"/></svg></svg>')
 pages = ['/', '/carpet-upholstery/', '/tile-grout/', '/floor-care/', '/area-rugs/', '/commercial/', '/about/', '/contact/'] + [h for h, _ in AREA_LINKS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-     ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{__import__("datetime").date.today().isoformat()}</lastmod></url>\n' for p in pages) + '</urlset>\n'
+     ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm)
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 # Digital business card: hidden page for texting customers (not linked, not in sitemap, noindex)
@@ -658,6 +681,7 @@ shutil.copy(os.path.join(ROOT, 'src/syls-cleaning.vcf'), DIST)
 # Display path used in Google Ads text ads -> send anyone who types it to the quote page
 open(os.path.join(DIST, '_redirects'), 'w').write('/carpet-cleaning/free-quote  /contact/  301\n/carpet-cleaning/free-quote/  /contact/  301\n/carpet-cleaning  /carpet-upholstery/  301\n/carpet-cleaning/  /carpet-upholstery/  301\n')
 # llms.txt: plain-language summary for AI assistants
+LLMS_AREA_NOTE = {'waukesha-county': 'northern Waukesha County only: ', 'north-shore': "Milwaukee's North Shore: "}
 llms = f"""# Syl's Cleaning (Syl's Carpet & Upholstery Cleaning)
 
 > Locally owned and operated professional cleaning company in southeastern Wisconsin, serving homes, businesses and apartment communities since 1977. Slogan: Reliability in Professional Cleaning.
@@ -683,7 +707,7 @@ llms = f"""# Syl's Cleaning (Syl's Carpet & Upholstery Cleaning)
 - LinkedIn: {LINKEDIN}
 
 ## Service areas
-""" + ''.join(f"- [{n}]({SITE}/service-areas/{sl}/): {', '.join(ts)}\n" for sl, n, ts, _ in AREAS) + f"""
+""" + ''.join(f"- [{n.replace('the ', '')}]({SITE}/service-areas/{sl}/): {LLMS_AREA_NOTE.get(sl, '')}{', '.join(ts)}\n" for sl, n, ts, _ in AREAS) + f"""
 ## Get a quote
 - [Request a free quote]({SITE}/contact/) or call {PHONE}
 """
