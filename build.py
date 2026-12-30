@@ -289,7 +289,7 @@ def where_section(noun):
     return (f'<section class="wrap s area"><div><h2>Where we clean</h2><p class="sub">We provide {noun} for homes and businesses across '
             f'southeastern Wisconsin, including {SERVICE_TOWNS} and the towns in between.</p></div><ul class="area-list">{chips}</ul></section>')
 
-def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title, faq, items_heading='What we clean', noun='cleaning'):
+def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title, faq, items_heading='What we clean', noun='cleaning', photos=None):
     checks = ''.join(f'<li class="check">{CHECK}<span>{i}</span></li>' for i in items)
     chips = ''
     if great:
@@ -309,6 +309,7 @@ def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title
 <div class="photo">{pic(img, alt)}</div>
 </div></section>
 <section class="wrap s"><h2>{items_heading}</h2><ul class="checks">{checks}</ul>{chips}</section>
+{f'<section class="wrap s" id="our-work"><h2>Recent work</h2><p class="sub">Real jobs by our crew, not stock photos.</p>{gallery(photos, "gallery pair")}</section>' if photos else ''}
 {where_section(noun)}
 <section class="wrap s"><h2>Common questions</h2><div class="faqs">{faq_html}</div></section>
 {cta(cta_title)}
@@ -321,7 +322,7 @@ service('/carpet-upholstery/', 'carpet',
     'Carpet &amp; Upholstery Cleaning',
     "Carpet & upholstery cleaning in southeastern Wisconsin. Truck-mounted hot water extraction for carpet, sofas, mattresses and pet stains. Free quotes.",
     'We lift out the dirt, stains and odors that vacuuming leaves behind, so your carpet and furniture look and feel fresh again.',
-    'syls-carpet.jpg', 'Syl&rsquo;s technician deep-cleaning a living room carpet',
+    'syls-carpet-office-steam.jpg', 'Syl&rsquo;s technician deep-cleaning office carpet with truck-mounted hot water extraction',
     ['Wall-to-wall carpet', 'Spot &amp; stain treatment', 'Sofas, sectionals &amp; chairs', 'Mattresses', 'Vehicle seats &amp; carpet', 'Carpet repair', 'Water damage restoration'],
     ['Homes', 'Apartment communities', 'Offices', 'Move-in / move-out'],
     'Ready for fresher carpet and furniture?',
@@ -333,7 +334,9 @@ service('/carpet-upholstery/', 'carpet',
      ('Do you clean furniture as well as carpet?', 'Yes. We clean sofas, sectionals, chairs and mattresses, plus vehicle seats and carpet.'),
      ('Do you handle water damage?', f'Yes. If a leak, burst pipe or flooded basement soaks your carpet, call us at {PHONE}. We extract the water from the carpet and pad and clean the carpet so your home can get back to normal.'),
      ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}. We&rsquo;ll reach out to schedule.')],
-    noun='carpet and upholstery cleaning')
+    noun='carpet and upholstery cleaning',
+    photos=[('syls-carpet-living-room.jpg', 'Syl&rsquo;s technician cleaning living room carpet in a family home', '<strong>Living room carpet</strong>Deep-cleaned in a family home', 1170, 1560),
+            ('syls-carpet-classroom.jpg', 'Syl&rsquo;s technician cleaning classroom carpet at a local school', '<strong>Classroom carpet</strong>Hot water extraction at a local school', 1170, 1560)])
 
 service('/tile-grout/', 'tile',
     "Tile & Grout Cleaning in Wisconsin | Syl's Cleaning",
