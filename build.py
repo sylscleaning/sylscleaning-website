@@ -21,7 +21,7 @@ REVIEW_URL = f'https://search.google.com/local/writereview?placeid={PLACE_ID}'
 YELP = 'https://www.yelp.com/biz/syls-carpet-and-upholstery-cleaning-west-bend-2'
 NORTH_WAUKESHA = ['Menomonee Falls', 'Brookfield', 'Elm Grove', 'Pewaukee', 'Oconomowoc', 'Sussex', 'Hartland', 'Lannon', 'Merton', 'Lisbon', 'Butler', 'Delafield']
 NORTH_SHORE = ['Whitefish Bay', 'Fox Point', 'River Hills', 'Bayside', 'Brown Deer', 'Glendale']
-RATING, REVIEWS = '4.9', '43'
+RATING, REVIEWS = '4.9', '45'
 HOURS = 'Mon&ndash;Fri 8 AM&ndash;5 PM'
 HOURS_NOTE = 'After 5 PM &amp; weekends by appointment'
 # About page photo: swap for the owner & crew photo when it's ready
@@ -226,7 +226,9 @@ def write(path, html):
 
 # Real Google reviews (verbatim; "..." marks shortened text). First name + last initial only.
 REVIEW_LIST = [
-    ('Ashley B.', 'Repeat customer &middot; carpet', 'We&rsquo;ve used Syl&rsquo;s for several years and are always very impressed with their work. We have two dogs and 3 kids so the carpets can get a bit out of control. The staff is always very friendly and considerate. Would highly recommend hiring them for carpet cleaning!'),
+    ('Dan M.', 'Recent job', 'Ben and his team did an excellent job and were a pleasure to work with. Communication was excellent and they actually finished ahead of schedule. Highly recommend.'),
+    ('Kayla S.', 'Carpet cleaning', 'Wonderful to work with. Great communication. The cost was reasonable. They were quick and efficient when cleaning. We were happy with the results. I will be a returning customer and would definitely recommend.'),
+    ('Ashley B.', 'Repeat customer &middot; carpet','We&rsquo;ve used Syl&rsquo;s for several years and are always very impressed with their work. We have two dogs and 3 kids so the carpets can get a bit out of control. The staff is always very friendly and considerate. Would highly recommend hiring them for carpet cleaning!'),
     ('Lisa S.', 'Area rug &middot; pet odor', 'I contacted Syls to clean a 10 x 20 area rug that had cat spots on it. They were able to clean it and get the smell out. The were very accommodating and offered to pick up and drop off the area rug for me. I would highly recommend them.'),
     ('Brett J.', 'Carpet cleaning', 'These guys are the best! Efficient, thorough and affordable. They are the best option for carpet cleaning in Washington County!'),
     ('Marianne S.', 'Whole-home carpet before a sale', 'Mike and Carson were on time, polite and professional. They did an amazing job cleaning the carpets in my entire home to get it ready for sale, even getting out tough stains and pet accidents. Very reasonably priced too - I highly recommend them!'),
@@ -236,7 +238,12 @@ REVIEW_LIST = [
     ('Janet E.', 'Area rug', 'Terrific service with great pricing. Left my 9x12 area rug literally looking like new in less than 30 minutes. &hellip; I highly recommend Syl&rsquo;s and will use them again if I need furniture or carpets cleaned.'),
     ('Marissa H.', 'New home carpet &amp; rugs', 'Professional, effective, affordable. I used them to clean the carpets in a house I just bought and I was so satisfied that I brought my area rugs to them to be cleaned as well!'),
     ('David C.', 'Carpet cleaning', '2 years in a row I&rsquo;ve used them, very friendly and does a great job. So nice that they move the furniture, my wife is expecting and can&rsquo;t do these things when I&rsquo;m away. Very happy with their service. 5 stars all day.'),
+    ('Darlene D.', 'Carpet cleaning', 'The office called to let us know when the cleaners would arrive. The people who came to clean were polite, careful and worked well together. They did an outstanding job. The carpet looks brand new!'),
+    ('Jerry E.', 'Customer for 8 years', 'Have been using Syl&rsquo;s for about 8 years. Always do a great job.'),
+    ('Leslie P.', 'Last-minute cleaning', 'I needed someone right away and they accommodated me. They did a great job!'),
+    ('Erin P.', 'Upholstery cleaning', 'Great, prompt and friendly service! We will definitely use them again!'),
 ]
+TODD_REVIEW = next(r for r in REVIEW_LIST if r[0] == 'Todd W.')
 def review_cards(items):
     return ''.join(f'<figure class="review"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>'
                    f'<blockquote>&ldquo;{t}&rdquo;</blockquote><figcaption><strong>{n}</strong><span>{j}</span></figcaption></figure>'
@@ -547,7 +554,7 @@ commercial = head(
 
 <section class="wrap s"><h2>Buildings we clean</h2><p class="sub">From a single office to a full apartment community, and the jobs businesses call us for most.</p><div class="grid">{bld_html}</div></section>
 <section class="wrap s"><h2>Why businesses choose Syl&rsquo;s</h2><div class="grid">{why_html}</div></section>
-<section class="wrap s"><div class="reviews one">{review_cards([REVIEW_LIST[4]])}</div></section>
+<section class="wrap s"><div class="reviews one">{review_cards([TODD_REVIEW])}</div></section>
 <section class="wrap s"><h2>Common questions</h2><div class="faqs">{comm_faq_html}</div></section>
 {cta('Need a cleaner building?', 'Tell us about your space and we&rsquo;ll put together a free quote.')}
 """ + footer()
