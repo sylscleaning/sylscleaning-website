@@ -571,10 +571,10 @@ ABOUT_COLLAGE = ('<div class="about-collage">'
     '</div>')
 ABOUT_SHOP = (f'<figure class="about-shop">{_cpic("syls-shop-west-bend.jpg", "Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend", 1050, 1400)}'
               '</figure>')
-ABOUT_OWNER = (f'<figure class="about-shop">{_cpic("syls-owner-ben.jpg", "Ben Seaman, owner of Syl&rsquo;s Carpet &amp; Upholstery Cleaning", 959, 1279)}</figure>')
+ABOUT_OWNER = (f'<figure class="about-shop">{_cpic("syls-owner-ben-wide.jpg", "Ben Seaman, owner of Syl&rsquo;s Carpet &amp; Upholstery Cleaning", 1170, 878)}</figure>')
 ABOUT_OWNER_TXT = ('Hi, I&rsquo;m Ben Seaman, owner of Syl&rsquo;s and a West Bend East grad. '
                    'My goal is to continue and improve on the great reputation Syl&rsquo;s has built since 1977. '
-                   f'Questions? Call me directly at <a href="{TEL}">{PHONE}</a>.')
+                   f'Give us a call at <a href="{TEL}">{PHONE}</a>!')
 ABOUT_PHOTOS = [
     ('syls-original-sign.jpg', 'Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783', 'Syl&rsquo;s original hand-painted sign', 1400, 1050),
     ('syls-shop-west-bend.jpg', 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend', 'Our shop: 3750 S River Rd, Unit 6, West Bend', 1050, 1400),
