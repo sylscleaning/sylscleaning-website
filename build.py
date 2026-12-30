@@ -270,7 +270,7 @@ home = head(
 <p class="lead">Carpet, upholstery, tile and floor care for homes, businesses and apartment communities across {AREA}.</p>
 {btns(rev=True)}
 </div>
-<div class="photo">{pic("syls-carpet.jpg", "Syl&rsquo;s technician deep-cleaning a living room carpet")}<div class="seal">{B.badge(150)}</div></div>
+<div class="photo">{pic("syls-owner-van.jpg", "Ben Seaman, owner of Syl&rsquo;s Cleaning, with the Syl&rsquo;s Carpet &amp; Upholstery Cleaning van in West Bend")}<div class="seal">{B.badge(150)}</div></div>
 </div></section>
 <section class="wrap slogan"><p>Reliability in Professional Cleaning</p></section>
 <section class="wrap s"><h2>What we clean</h2><p class="sub">One call covers every surface in your home or building.</p><div class="grid">{cards_html}</div></section>
@@ -321,7 +321,7 @@ service('/carpet-upholstery/', 'carpet',
     'Carpet &amp; Upholstery Cleaning',
     "Carpet & upholstery cleaning in southeastern Wisconsin. Truck-mounted hot water extraction for carpet, sofas, mattresses and pet stains. Free quotes.",
     'We lift out the dirt, stains and odors that vacuuming leaves behind, so your carpet and furniture look and feel fresh again.',
-    'syls-upholstery.jpg', 'Syl&rsquo;s technician cleaning a gray fabric sofa',
+    'syls-carpet.jpg', 'Syl&rsquo;s technician deep-cleaning a living room carpet',
     ['Wall-to-wall carpet', 'Spot &amp; stain treatment', 'Sofas, sectionals &amp; chairs', 'Mattresses', 'Vehicle seats &amp; carpet', 'Carpet repair', 'Water damage restoration'],
     ['Homes', 'Apartment communities', 'Offices', 'Move-in / move-out'],
     'Ready for fresher carpet and furniture?',
@@ -571,6 +571,10 @@ ABOUT_COLLAGE = ('<div class="about-collage">'
     '</div>')
 ABOUT_SHOP = (f'<figure class="about-shop">{_cpic("syls-shop-west-bend.jpg", "Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend", 1050, 1400)}'
               '</figure>')
+ABOUT_OWNER = (f'<figure class="about-shop">{_cpic("syls-owner-ben.jpg", "Ben Seaman, owner of Syl&rsquo;s Carpet &amp; Upholstery Cleaning", 959, 1279)}</figure>')
+ABOUT_OWNER_TXT = ('Hi, I&rsquo;m Ben Seaman, the owner of Syl&rsquo;s. I took over the business to carry on what our customers have counted on since 1977: '
+                   'showing up on time, taking care of your home or building, and standing behind every job. '
+                   f'If you ever have a question about your cleaning, you can reach me directly at <a href="{TEL}">{PHONE}</a>.')
 ABOUT_PHOTOS = [
     ('syls-original-sign.jpg', 'Syl&rsquo;s original hand-painted Carpet &amp; Upholstery Cleaning sign with phone number 338-0783', 'Syl&rsquo;s original hand-painted sign', 1400, 1050),
     ('syls-shop-west-bend.jpg', 'Syl&rsquo;s Carpet &amp; Upholstery Cleaning shop door, Unit 6 at 3750 S River Rd, West Bend', 'Our shop: 3750 S River Rd, Unit 6, West Bend', 1050, 1400),
@@ -588,6 +592,7 @@ about = head(
 </div>
 {ABOUT_COLLAGE}
 </div></section>
+<section class="wrap s" id="owner"><div class="shop-split">{ABOUT_OWNER}<div><h2>Meet the owner</h2><p class="sub">{ABOUT_OWNER_TXT}</p></div></div></section>
 <section class="wrap s" id="shop"><div class="shop-split">{ABOUT_SHOP}<div><h2>Our shop in West Bend</h2><p class="sub">{ABOUT_SHOP_TXT}</p><p class="more-link" style="text-align:left"><a href="{GMAPS}" target="_blank" rel="noopener">Get directions &rarr;</a></p></div></div></section>
 <section class="wrap s" id="service-areas"><h2>Where we clean</h2><p class="sub">Homes, businesses and apartment communities across {AREA}.</p><div class="grid area-grid">{ABOUT_AREAS}</div></section>
 <section class="wrap s" id="reviews"><h2>What our customers say</h2><p class="sub"><span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {RATING} stars from {REVIEWS} Google reviews</p><div class="reviews">{review_cards(REVIEW_LIST)}</div><p class="more-link"><a href="{GMAPS}" target="_blank" rel="noopener">Read all {REVIEWS} reviews on Google &rarr;</a> &nbsp;&middot;&nbsp; <a href="{REVIEW_URL}" target="_blank" rel="noopener">Leave a review &rarr;</a></p></section>

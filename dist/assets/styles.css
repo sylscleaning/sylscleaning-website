@@ -236,3 +236,5 @@ a.ccard:hover{box-shadow:0 8px 24px rgba(29,53,112,.12)}
 .grid.area-grid .card{padding:22px}
 @media (max-width:1080px){.grid.area-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.grid.area-grid{grid-template-columns:1fr}}
+
+#owner .about-shop img{object-position:50% 12%}
