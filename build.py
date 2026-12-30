@@ -289,7 +289,17 @@ def where_section(noun):
     return (f'<section class="wrap s area"><div><h2>Where we clean</h2><p class="sub">We provide {noun} for homes and businesses across '
             f'southeastern Wisconsin, including {SERVICE_TOWNS} and the towns in between.</p></div><ul class="area-list">{chips}</ul></section>')
 
-def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title, faq, items_heading='What we clean', noun='cleaning', photos=None):
+def hero_collage(photos):
+    """Hero photo area with 3 photos: (file, alt, w, h); the first is the large one on the left."""
+    figs = ''
+    for i, (name, alt, w, h) in enumerate(photos):
+        base = name.rsplit('.', 1)[0]
+        load = 'fetchpriority="high"' if i == 0 else 'loading="eager"'
+        figs += (f'<figure class="{"hc-main" if i == 0 else "hc-side"}"><picture><source type="image/webp" srcset="/assets/{base}-800.webp 800w, /assets/{base}-1400.webp {w}w" '
+                 f'sizes="(max-width: 860px) 60vw, 360px"><img src="/assets/{name}" alt="{alt}" width="{w}" height="{h}" {load} decoding="async"></picture></figure>')
+    return f'<div class="hero-collage">{figs}</div>'
+
+def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title, faq, items_heading='What we clean', noun='cleaning', photos=None, collage=None):
     checks = ''.join(f'<li class="check">{CHECK}<span>{i}</span></li>' for i in items)
     chips = ''
     if great:
@@ -306,7 +316,7 @@ def service(path, key, title, h1, desc, intro, img, alt, items, great, cta_title
 <p class="lead">{intro}</p>
 {btns()}
 </div>
-<div class="photo">{pic(img, alt)}</div>
+<div class="photo">{hero_collage(collage) if collage else pic(img, alt)}</div>
 </div></section>
 <section class="wrap s"><h2>{items_heading}</h2><ul class="checks">{checks}</ul>{chips}</section>
 {f'<section class="wrap s" id="our-work"><h2>Recent work</h2><p class="sub">Real jobs by our crew, not stock photos.</p>{gallery(photos, "gallery pair")}</section>' if photos else ''}
@@ -335,8 +345,9 @@ service('/carpet-upholstery/', 'carpet',
      ('Do you handle water damage?', f'Yes. If a leak, burst pipe or flooded basement soaks your carpet, call us at {PHONE}. We extract the water from the carpet and pad and clean the carpet so your home can get back to normal.'),
      ('How do I get a quote?', f'Send a request on our Request a Quote page or call {PHONE}. We&rsquo;ll reach out to schedule.')],
     noun='carpet and upholstery cleaning',
-    photos=[('syls-carpet-living-room.jpg', 'Syl&rsquo;s technician cleaning living room carpet in a family home', '<strong>Living room carpet</strong>Deep-cleaned in a family home', 1170, 1560),
-            ('syls-carpet-classroom.jpg', 'Syl&rsquo;s technician cleaning classroom carpet at a local school', '<strong>Classroom carpet</strong>Hot water extraction at a local school', 1170, 1560)])
+    collage=[('syls-carpet-office-steam-tall.jpg', 'Syl&rsquo;s technician deep-cleaning office carpet with truck-mounted hot water extraction', 1170, 1560),
+             ('syls-carpet-living-room.jpg', 'Syl&rsquo;s technician cleaning living room carpet in a family home', 1170, 1560),
+             ('syls-carpet-classroom.jpg', 'Syl&rsquo;s technician cleaning classroom carpet at a local school', 1170, 1560)])
 
 service('/tile-grout/', 'tile',
     "Tile & Grout Cleaning in Wisconsin | Syl's Cleaning",
